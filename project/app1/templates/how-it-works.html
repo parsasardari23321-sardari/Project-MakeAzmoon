@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="fa" dir="rtl">
 
@@ -7,10 +8,11 @@
     <meta name="theme-color" content="#1677e8">
     <meta name="description" content="آزمون‌ساز آنلاین؛ ابزار آموزشی برای طراحی و مدیریت آزمون">
     <title>نحوه کار با آزمون‌ساز | آزمون‌ساز آنلاین</title>
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/how-it-works.css">
-    <script defer src="js/components.js"></script>
-    <script defer src="js/how-it-works.js"></script>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/how-it-works.css' %}">
+    <script defer src="{% static 'js/components.js' %}"></script>
+    <script defer src="{% static 'js/auth.js' %}"></script>
+    <script defer src="{% static 'js/how-it-works.js' %}"></script>
 </head>
 
 <body>
@@ -25,17 +27,20 @@
         <section class="section">
             <div class="container">
                 <div class="grid grid-3">
-                    <article class="card step-card"><span class="step-number">۰۱</span>
+                    <article class="card step-card"
+                    data-requires-auth><span class="step-number">۰۱</span>
                         <div class="icon-box">📝</div>
                         <h3>محتوا و هدف را مشخص کنید</h3>
                         <p>موضوع درس، سطح دانش‌آموزان و هدف سنجش را انتخاب کنید. می‌توانید از یادداشت یا متن آموزشی خود الهام بگیرید.</p>
                     </article>
-                    <article class="card step-card"><span class="step-number">۰۲</span>
+                    <article class="card step-card"
+                    data-requires-auth><span class="step-number">۰۲</span>
                         <div class="icon-box">🧩</div>
                         <h3>پرسش‌ها را بسازید و ویرایش کنید</h3>
                         <p>از بانک پرسش یا پیشنهادهای ابزار شروع کنید، پاسخ‌ها را بررسی کرده و آزمون را مطابق کلاس خود تنظیم کنید.</p>
                     </article>
-                    <article class="card step-card"><span class="step-number">۰۳</span>
+                    <article class="card step-card"
+                    data-requires-auth><span class="step-number">۰۳</span>
                         <div class="icon-box">📊</div>
                         <h3>ارائه و مرور نتیجه‌ها</h3>
                         <p>آزمون را در اختیار فراگیران قرار دهید و پس از پایان، پاسخ‌ها و نکات قابل بهبود را مرور کنید.
