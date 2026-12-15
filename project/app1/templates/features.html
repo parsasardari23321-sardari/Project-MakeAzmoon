@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="fa" dir="rtl">
 
@@ -7,10 +8,11 @@
     <meta name="theme-color" content="#1677e8">
     <meta name="description" content="آزمون‌ساز آنلاین؛ ابزار آموزشی برای طراحی و مدیریت آزمون">
     <title>امکانات آزمون‌ساز آنلاین | آزمون‌ساز آنلاین</title>
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/features.css">
-    <script defer src="js/components.js"></script>
-    <script defer src="js/features.js"></script>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/features.css' %}">
+    <script defer src="{% static 'js/components.js' %}"></script>
+    <script defer src="{% static 'js/auth.js' %}"></script>
+    <script defer src="{% static 'js/features.js' %}"></script>
 </head>
 
 <body>
@@ -19,39 +21,45 @@
         <section class="page-hero">
             <div class="container"><span class="eyebrow">ابزارهای شما</span>
                 <h1>امکاناتی برای آزمون‌سازی بهتر</h1>
-                <p>امکانات اصلی در یک محیط ساده و یکپارچه؛ نسخهٔ حاضر نمونهٔ رابط کاربری است و به سرویس‌های واقعی متصل نیست.
+                <p>امکانات اصلی در یک محیط ساده و یکپارچه؛ امکاناتی کاربردی برای طراحی و مدیریت و برگزاری ازمون های اموزشی.
                 </p>
             </div>
         </section>
         <section class="section">
             <div class="container">
                 <div class="grid grid-3">
-                    <article class="card feature-card">
+                    <article class="card feature-card"
+                        data-requires-auth>
                         <div class="icon-box">✦</div>
                         <h3>ایده‌پردازی برای پرسش</h3>
                         <p>از موضوع یا متن درسی برای پیشنهاد پرسش‌های متنوع کمک بگیرید. محتوای نهایی را پیش از استفاده بررسی کنید.</p>
                     </article>
-                    <article class="card feature-card">
+                    <article class="card feature-card"
+                    data-requires-auth>
                         <div class="icon-box">📄</div>
                         <h3>چند نوع پرسش</h3>
                         <p>آزمون را با پرسش‌های چندگزینه‌ای، کوتاه‌پاسخ و تشریحی متناسب با هدف آموزشی تنظیم کنید.</p>
                     </article>
-                    <article class="card feature-card">
+                    <article class="card feature-card"
+                    data-requires-auth>
                         <div class="icon-box">📚</div>
                         <h3>مدیریت بانک سوال</h3>
                         <p>محتوا را موضوعی مرتب کنید تا برای ارزیابی‌های بعدی دسترسی سریع‌تری داشته باشید.</p>
                     </article>
-                    <article class="card feature-card">
+                    <article class="card feature-card"
+                    data-requires-auth>
                         <div class="icon-box">🧩</div>
                         <h3>تنظیم آزمون</h3>
                         <p>ترتیب پرسش‌ها، زمان و ساختار آزمون را مطابق نیاز کلاس یا درس برنامه‌ریزی کنید.</p>
                     </article>
-                    <article class="card feature-card">
+                    <article class="card feature-card"
+                    data-requires-auth>
                         <div class="icon-box">📊</div>
                         <h3>مرور عملکرد</h3>
                         <p>برای پیگیری یادگیری، نتیجه‌ها و روند پاسخ‌ها را در یک نمای کلی بررسی کنید.</p>
                     </article>
-                    <article class="card feature-card">
+                    <article class="card feature-card"
+                    data-requires-auth>
                         <div class="icon-box">🔗</div>
                         <h3>اشتراک‌گذاری آسان</h3>
                         <p>پس از آماده‌شدن آزمون می‌توانید آن را برای دانش‌آموزان در دسترس قرار دهید.</p>

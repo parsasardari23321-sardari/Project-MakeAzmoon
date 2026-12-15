@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="fa" dir="rtl">
 
@@ -7,10 +8,11 @@
     <meta name="theme-color" content="#1677e8">
     <meta name="description" content="آزمون‌ساز آنلاین؛ ابزار آموزشی برای طراحی و مدیریت آزمون">
     <title>قیمت‌گذاری آزمون‌ساز آنلاین | آزمون‌ساز آنلاین</title>
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/pricing.css">
-    <script defer src="js/components.js"></script>
-    <script defer src="js/pricing.js"></script>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pricing.css' %}">
+    <script defer src="{% static 'js/components.js' %}"></script>
+    <script defer src="{% static 'js/auth.js' %}"></script>
+    <script defer src="{% static 'js/pricing.js' %}"></script>
 </head>
 
 <body>
@@ -26,7 +28,8 @@
         <section class="section">
             <div class="container">
                 <div class="grid grid-3">
-                    <article class="card price-card">
+                    <article class="card price-card"
+                    data-requires-auth>
                         <h3>شروع</h3>
                         <p>برای آشنایی و استفادهٔ شخصی</p>
                         <div class="price">رایگان</div>
@@ -36,7 +39,8 @@
                             <li>✓ مناسب تجربهٔ اولیه</li>
                         </ul><button class="btn btn-outline" data-open-auth style="width:100%">شروع رایگان</button>
                     </article>
-                    <article class="card price-card featured"><span class="popular">پیشنهاد نمونه</span>
+                    <article class="card price-card featured"
+                    data-requires-auth><span class="popular">پیشنهاد نمونه</span>
                         <h3 style="margin-top:10px">معلم</h3>
                         <p>برای استفادهٔ فردی و منظم</p>
                         <div class="price">۱۹۰٬۰۰۰ <small>تومان / ماه (نمونه)</small></div>
@@ -46,7 +50,8 @@
                             <li>✓ گزارش‌های تفصیلی (نمونه)</li>
                         </ul><button class="btn btn-primary" data-open-auth style="width:100%">انتخاب طرح</button>
                     </article>
-                    <article class="card price-card">
+                    <article class="card price-card"
+                    data-requires-auth>
                         <h3>مدرسه</h3>
                         <p>برای تیم‌ها و مراکز آموزشی</p>
                         <div class="price">تماس بگیرید</div>
