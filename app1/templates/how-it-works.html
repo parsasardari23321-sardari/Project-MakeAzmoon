@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1677e8">
+    <meta name="description" content="آزمون‌ساز آنلاین; ابزار آموزشی برای طراحی و مدیریت آزمون">
+    <title>نحوه کار با آزمون‌ساز | آزمون‌ساز آنلاین</title>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/how-it-works.css' %}">
+    <script defer src="{% static 'js/components.js' %}"></script>
+    <script defer src="{% static 'js/how-it-works.js' %}"></script>
+</head>
+
+<body>
+    <site-header></site-header>
+    <main>
+        <section class="page-hero">
+            <div class="container"><span class="eyebrow">شروع در سه گام</span>
+                <h1>از ایده تا آزمون، ساده و روشن</h1>
+                <p>یک مسیر نمونه برای آماده‌کردن آزمون آموزشی؛ برای استفادهٔ واقعی به محصول متصل نیاز است.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-3">
+                    <article class="card step-card"><span class="step-number">۰۱</span>
+                        <div class="icon-box">📝</div>
+                        <h3>محتوا و هدف را مشخص کنید</h3>
+                        <p>موضوع درس، سطح دانش‌آموزان و هدف سنجش را انتخاب کنید. می‌توانید از یادداشت یا متن آموزشی خود الهام بگیرید.</p>
+                    </article>
+                    <article class="card step-card"><span class="step-number">۰۲</span>
+                        <div class="icon-box">🧩</div>
+                        <h3>پرسش‌ها را بسازید و ویرایش کنید</h3>
+                        <p>از بانک پرسش یا پیشنهادهای ابزار شروع کنید، پاسخ‌ها را بررسی کرده و آزمون را مطابق کلاس خود تنظیم کنید.</p>
+                    </article>
+                    <article class="card step-card"><span class="step-number">۰۳</span>
+                        <div class="icon-box">📊</div>
+                        <h3>ارائه و مرور نتیجه‌ها</h3>
+                        <p>آزمون را در اختیار فراگیران قرار دهید و پس از پایان، پاسخ‌ها و نکات قابل بهبود را مرور کنید.
+                        </p>
+                    </article>
+                </div>
+                <div class="testimonial"><span class="quote-mark">✓</span>
+                    <div>
+                        <p>نکتهٔ آموزشی: پرسش‌ها را پیش از انتشار بازبینی کنید و سطح دشواری را با اهداف یادگیری هماهنگ سازید.
+                        </p><small>این وب‌سایت بازسازی‌شده، دموی فرانت‌اند است.</small>
+                    </div>
+                </div>
+                <div class="actions" style="justify-content:center;margin-top:30px">
+                    <a class="btn btn-primary" href="{% url 'first_app:features' %}">دیدن امکانات</a>
+                    <button class="btn btn-outline" data-open-auth>شروع نمایشی</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <site-footer></site-footer>
+</body>
+
+</html>
