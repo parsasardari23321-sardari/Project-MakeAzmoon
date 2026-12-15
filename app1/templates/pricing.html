@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1677e8">
+    <meta name="description" content="آزمون‌ساز آنلاین؛ ابزار آموزشی برای طراحی و مدیریت آزمون">
+    <title>قیمت‌گذاری آزمون‌ساز آنلاین | آزمون‌ساز آنلاین</title>
+    <link rel="stylesheet" href="{% static "css/common.css" %}">
+    <link rel="stylesheet" href="{% static "css/pricing.css" %}">
+    <script defer src="{% static "js/components.js" %}"></script>
+    <script defer src="{% static "js/pricing.js" %}"></script>
+</head>
+
+<body>
+    <site-header></site-header>
+    <main>
+        <section class="page-hero">
+            <div class="container"><span class="eyebrow">طرح‌های پیشنهادی</span>
+                <h1>طرح مناسب کار خود را انتخاب کنید</h1>
+                <p>قیمت‌های زیر صرفاً نمونهٔ نمایشی برای طراحی این صفحه‌اند و نشان‌دهندهٔ پیشنهاد تجاری واقعی نیستند.
+                </p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-3">
+                    <article class="card price-card">
+                        <h3>شروع</h3>
+                        <p>برای آشنایی و استفادهٔ شخصی</p>
+                        <div class="price">رایگان</div>
+                        <ul>
+                            <li>✓ ساخت آزمون‌های پایه</li>
+                            <li>✓ مدیریت محدود پرسش‌ها</li>
+                            <li>✓ مناسب تجربهٔ اولیه</li>
+                        </ul><button class="btn btn-outline" data-open-auth style="width:100%">شروع رایگان</button>
+                    </article>
+                    <article class="card price-card featured"><span class="popular">پیشنهاد نمونه</span>
+                        <h3 style="margin-top:10px">معلم</h3>
+                        <p>برای استفادهٔ فردی و منظم</p>
+                        <div class="price">۱۹۰٬۰۰۰ <small>تومان / ماه (نمونه)</small></div>
+                        <ul>
+                            <li>✓ امکانات طرح شروع</li>
+                            <li>✓ بانک پرسش گسترده‌تر</li>
+                            <li>✓ گزارش‌های تفصیلی (نمونه)</li>
+                        </ul><button class="btn btn-primary" data-open-auth style="width:100%">انتخاب طرح</button>
+                    </article>
+                    <article class="card price-card">
+                        <h3>مدرسه</h3>
+                        <p>برای تیم‌ها و مراکز آموزشی</p>
+                        <div class="price">تماس بگیرید</div>
+                        <ul>
+                            <li>✓ ابزارهای تیمی (نمونه)</li>
+                            <li>✓ مدیریت چند کلاس</li>
+                            <li>✓ راهنمایی راه‌اندازی</li>
+                        </ul><a class="btn btn-outline" href="{% url "first_app:faq" %}#contact" style="width:100%">اطلاعات بیشتر</a>
+                    </article>
+                </div>
+                <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:20px">هیچ خرید یا پرداختی در این نسخه انجام نمی‌شود.</p>
+            </div>
+        </section>
+    </main>
+    <site-footer></site-footer>
+</body>
+
+</html>

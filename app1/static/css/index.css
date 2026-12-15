@@ -1,0 +1,340 @@
+/* --- تنظیمات کلی صفحه اصلی (Index) --- */
+
+.section {
+    padding: 80px 0;
+}
+
+.section-soft {
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- بخش هیرو (Hero Section) --- */
+.hero {
+    padding: 60px 0 40px 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-copy .eyebrow {
+    display: inline-block;
+    color: #1677e8;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+    background: #e6f0ff;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.hero-copy h1 {
+    font-size: 42px;
+    color: #1a1a1a;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-copy h1 span {
+    color: #1677e8;
+}
+
+.hero-copy .lead {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* --- چیدمان دکمه‌ها (کنار هم) --- */
+.hero-actions-container {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 15px !important;
+    margin-top: 30px !important;
+    margin-bottom: 20px !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-green {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.btn-green:hover {
+    background-color: #218838;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid #1677e8;
+    color: #1677e8;
+}
+
+.btn-outline:hover {
+    background-color: #1677e8;
+    color: #fff;
+}
+
+/* --- بخش اعتماد و توضیحات پایین دکمه‌ها --- */
+.trust {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+    margin-top: 20px;
+}
+
+.trust .check-icon {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* --- تصویر بخش هیرو و یادداشت‌های شناور --- */
+.hero-art {
+    position: relative;
+    text-align: center;
+}
+
+.hero-art img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.float-note {
+    position: absolute;
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.note-one {
+    top: 20px;
+    right: -20px;
+}
+
+.note-two {
+    bottom: 30px;
+    left: -20px;
+}
+
+/* --- نوار مخاطبان (معلمان، مدارس و...) --- */
+.audience-band {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.audience-title {
+    color: #333;
+    font-size: 15px;
+}
+
+.audience-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.audience-items span {
+    font-size: 14px;
+    color: #555;
+    background: #f1f3f5;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* --- کارت‌های امکانات --- */
+.section-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #1a1a1a;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #666;
+    font-size: 15px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card.feature-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.card.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: #e6f0ff;
+    color: #1677e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* --- بخش نظرات / Testimonial --- */
+.testimonial {
+    background: #1677e8;
+    color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.quote-mark {
+    font-size: 50px;
+    line-height: 1;
+    opacity: 0.5;
+}
+
+.testimonial p {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.testimonial small {
+    opacity: 0.8;
+}
+
+.close-testimonial {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* --- پنل پایانی (CTA) --- */
+.cta-panel {
+    background: #fff;
+    border: 2px dashed #1677e8;
+    padding: 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cta-panel h2 {
+    font-size: 24px;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+}
+
+.cta-panel p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* --- ریسپانسیو برای موبایل --- */
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-copy h1 {
+        font-size: 32px;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions-container {
+        justify-content: center !important;
+    }
+
+    .trust {
+        justify-content: center;
+    }
+
+    .audience-band {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cta-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+}
