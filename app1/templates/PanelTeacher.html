@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمون‌ساز آنلاین | پنل مدیریت آزمون‌ها</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="نوار کناری">
+      <button class="side-btn active" data-page="home" title="خانه"><i class="bi bi-house-door-fill"></i></button>
+      <button class="side-btn" data-page="myExams" title="آزمون‌ها"><i class="bi bi-file-earmark-text"></i></button>
+      <button class="side-btn" data-page="reports" title="گزارش‌ها"><i class="bi bi-bar-chart-line"></i></button>
+      <button class="side-btn" data-page="students" title="دانش‌آموزان"><i class="bi bi-people"></i></button>
+      <button class="side-btn" data-page="wallet" title="کیف پول"><i class="bi bi-wallet2"></i></button>
+      <button class="side-btn" data-page="chargeWallet" title="شارژ کیف پول"><i class="bi bi-plus-circle"></i></button>
+      <button class="side-btn" data-page="questionUpload" title="بارگذاری سؤال برای سامانه"><i
+          class="bi bi-cloud-arrow-up-fill"></i></button>
+      <button class="side-btn" data-page="classes" title="کلاس‌های مجازی"><i class="bi bi-camera-video"></i></button>
+      <button class="side-btn" data-page="settings" title="تنظیمات"><i class="bi bi-gear"></i></button>
+      <button class="side-btn" data-page="help" title="راهنما"><i class="bi bi-question-circle"></i></button>
+    </aside>
+    <header class="topbar">
+      <div class="profile"><img class="avatar"
+          src="data:image/jpeg;base64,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"
+          alt="تصویر دبیر"><button class="profile-menu" id="profileMenu">استاد علی احمدی | دبیر ریاضی <i
+            class="bi bi-chevron-down"></i></button><i class="bi bi-bell bell" id="bellBtn" role="button"
+          title="اعلان‌ها"></i></div>
+      <nav class="topnav"><span class="crumb">داشبورد <i class="bi bi-chevron-left"></i></span><button
+          class="header-link" id="headerHome">داشبورد</button><button class="header-link" id="headerClasses">کلاس‌های
+          مجازی</button></nav>
+      <div class="brand">آزمون‌ساز آنلاین <i class="bi bi-mortarboard-fill"></i></div>
+    </header>
+
+
+    <main class="main my-exams-page" id="myExamsPage" style="display:none">
+      <section class="panel my-exams-panel">
+        <div class="my-exams-heading">
+          <h1><span></span>آزمون‌های من</h1>
+          <button class="my-exams-create" id="myExamsCreateBtn" type="button"><i class="bi bi-plus-lg"></i> ساخت آزمون
+            جدید</button>
+        </div>
+        <div class="my-exams-filters">
+          <select class="form-select" id="myExamStatus">
+            <option value="all">همه وضعیت‌ها</option>
+            <option value="active">فعال</option>
+            <option value="inactive">غیرفعال</option>
+          </select>
+          <select class="form-select" id="myExamSubject">
+            <option value="all">همه درس‌ها</option>
+            <option>ریاضی</option>
+            <option>هندسه</option>
+            <option>فیزیک</option>
+            <option>علوم</option>
+            <option>فارسی</option>
+          </select>
+          <label class="my-exams-search"><i class="bi bi-search"></i><input id="myExamSearch" type="search"
+              placeholder="جستجو در آزمون‌های من..."></label>
+        </div>
+        <div class="my-exams-table-wrap">
+          <table class="my-exams-table">
+            <thead>
+              <tr>
+                <th>عنوان آزمون</th>
+                <th>درس</th>
+                <th>تعداد سؤالات</th>
+                <th>وضعیت</th>
+                <th>تاریخ ایجاد</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="myExamRows">
+              <tr data-subject="ریاضی" data-status="active">
+                <td class="my-exam-title">آزمون ریاضی نهم - فصل ۳</td>
+                <td>ریاضی</td>
+                <td>۲۰</td>
+                <td><span class="my-exam-status active"><i class="bi bi-circle-fill"></i> فعال</span></td>
+                <td>۱۴۰۴/۰۲/۲۰</td>
+                <td>
+                  <div class="my-exam-actions"><button class="my-exam-op view" data-my-exam-action="view"><i
+                        class="bi bi-eye"></i> مشاهده</button><button class="my-exam-op edit"
+                      data-my-exam-action="edit"><i class="bi bi-pencil"></i> ویرایش</button><button
+                      class="my-exam-op delete" data-my-exam-action="delete"><i class="bi bi-trash3"></i> حذف</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-subject="هندسه" data-status="active">
+                <td class="my-exam-title">آزمون جامع هندسه دهم</td>
+                <td>هندسه</td>
+                <td>۲۵</td>
+                <td><span class="my-exam-status active"><i class="bi bi-circle-fill"></i> فعال</span></td>
+                <td>۱۴۰۴/۰۲/۱۵</td>
+                <td>
+                  <div class="my-exam-actions"><button class="my-exam-op view" data-my-exam-action="view"><i
+                        class="bi bi-eye"></i> مشاهده</button><button class="my-exam-op edit"
+                      data-my-exam-action="edit"><i class="bi bi-pencil"></i> ویرایش</button><button
+                      class="my-exam-op delete" data-my-exam-action="delete"><i class="bi bi-trash3"></i> حذف</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-subject="فیزیک" data-status="inactive">
+                <td class="my-exam-title">آزمون فیزیک دهم - فصل ۱</td>
+                <td>فیزیک</td>
+                <td>۲۰</td>
+                <td><span class="my-exam-status inactive"><i class="bi bi-circle-fill"></i> غیرفعال</span></td>
+                <td>۱۴۰۴/۰۲/۱۰</td>
+                <td>
+                  <div class="my-exam-actions"><button class="my-exam-op view" data-my-exam-action="view"><i
+                        class="bi bi-eye"></i> مشاهده</button><button class="my-exam-op edit"
+                      data-my-exam-action="edit"><i class="bi bi-pencil"></i> ویرایش</button><button
+                      class="my-exam-op delete" data-my-exam-action="delete"><i class="bi bi-trash3"></i> حذف</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="my-exams-empty" id="myExamsEmpty" hidden><i class="bi bi-search"></i><b>آزمونی پیدا
+              نشد</b><span>فیلترها یا عبارت جستجو را تغییر دهید.</span></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="main home-page" id="homePage">
+      <section class="welcome-hero">
+        <div class="hero-copy">
+          <h1>خوش آمدید، استاد احمدی!</h1>
+          <button class="hero-create" id="createExamBtn"><i class="bi bi-plus-lg"></i> ساخت آزمون جدید با هوش
+            مصنوعی</button>
+        </div>
+        <div class="hero-art"><img src="dashboard-illustration.webp" alt="تصویر لپ‌تاپ، کتاب‌ها و کلاه فارغ‌التحصیلی">
+        </div>
+      </section>
+      <section class="home-stats">
+        <button class="home-stat green-stat" data-home-stat="answers"><span class="home-stat-icon"><i
+              class="bi bi-check-circle-fill"></i></span><span class="home-stat-label">پاسخ‌های
+            تصحیح‌شده:</span><strong>۵۴۰</strong></button>
+        <button class="home-stat blue-stat" data-home-stat="students"><span class="home-stat-icon"><i
+              class="bi bi-people-fill"></i></span><span class="home-stat-label">دانش‌آموزان
+            ثبت‌نامی:</span><strong>۱۲۸</strong></button>
+        <button class="home-stat green-stat" data-home-stat="active"><span class="home-stat-icon"><i
+              class="bi bi-ui-checks"></i></span><span class="home-stat-label">آزمون‌های فعال:</span><strong
+            id="activeExamCount">۴</strong></button>
+      </section>
+      <section class="recent-exams panel">
+        <div class="home-section-title"><span>آزمون‌های اخیر شما</span><i></i></div>
+        <div class="table-wrap">
+          <table class="home-table">
+            <thead>
+              <tr>
+                <th>عنوان آزمون</th>
+                <th colspan="3">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="examRows">
+              <tr data-exam="آزمون ریاضی نهم - فصل ۳">
+                <td>آزمون ریاضی نهم - فصل ۳</td>
+                <td><button class="exam-action results-action" data-exam-action="results"><i
+                      class="bi bi-bar-chart-line"></i> مشاهده نتایج</button></td>
+                <td><button class="exam-action edit-action" data-exam-action="edit"><i class="bi bi-pencil"></i>
+                    ویرایش</button></td>
+                <td><button class="exam-action link-action" data-exam-action="link"><i class="bi bi-link-45deg"></i>
+                    لینک آزمون</button></td>
+              </tr>
+              <tr data-exam="آزمون جامع هندسه دهم">
+                <td>آزمون جامع هندسه دهم</td>
+                <td><button class="exam-action results-action" data-exam-action="results"><i
+                      class="bi bi-bar-chart-line"></i> مشاهده نتایج</button></td>
+                <td><button class="exam-action edit-action" data-exam-action="edit"><i class="bi bi-pencil"></i>
+                    ویرایش</button></td>
+                <td><button class="exam-action link-action" data-exam-action="link"><i class="bi bi-link-45deg"></i>
+                    لینک آزمون</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+
+    <main class="main wallet-page" id="walletPage" style="display:none">
+      <section class="wallet-hero">
+        <div class="wallet-hero-copy"><span class="wallet-eyebrow"><i class="bi bi-shield-check"></i> مدیریت اعتبار
+            حساب</span>
+          <h1>کیف پول شما</h1>
+          <p>موجودی و تراکنش‌های حساب خود را در یک نگاه مدیریت کنید.</p>
+        </div>
+        <div class="wallet-hero-icon"><i class="bi bi-wallet2"></i></div>
+      </section>
+      <section class="wallet-balance-grid">
+        <article class="wallet-balance-card">
+          <div class="wallet-card-top"><span>موجودی قابل استفاده</span><i class="bi bi-wallet-fill"></i></div><strong
+            id="walletBalance">۲۵۰٬۰۰۰ <small>تومان</small></strong><span class="wallet-card-note"><i
+              class="bi bi-check-circle-fill"></i> اعتبار حساب شما آماده استفاده است</span><button
+            class="wallet-primary-btn" type="button" data-wallet-go-charge><i class="bi bi-plus-lg"></i> شارژ کیف
+            پول</button>
+        </article>
+        <article class="wallet-mini-card"><span class="wallet-mini-icon green"><i
+              class="bi bi-arrow-down-left-circle"></i></span><span>مجموع شارژها</span><strong
+            id="walletTotalIn">۲۵۰٬۰۰۰ تومان</strong><small>مجموع مبالغ ثبت‌شده</small></article>
+        <article class="wallet-mini-card"><span class="wallet-mini-icon orange"><i
+              class="bi bi-arrow-up-right-circle"></i></span><span>مجموع هزینه‌ها</span><strong id="walletTotalOut">۰
+            تومان</strong><small>هزینه‌های استفاده‌شده</small></article>
+      </section>
+      <section class="wallet-content-card">
+        <div class="wallet-section-head">
+          <div>
+            <h2>تراکنش‌های اخیر</h2>
+            <p>سوابق شارژ و تغییرات موجودی کیف پول</p>
+          </div><button class="wallet-outline-btn" id="walletExport" type="button"><i class="bi bi-download"></i> دریافت
+            گزارش</button>
+        </div>
+        <div class="wallet-table-wrap">
+          <table class="wallet-table">
+            <thead>
+              <tr>
+                <th>شرح تراکنش</th>
+                <th>تاریخ</th>
+                <th>نوع</th>
+                <th>مبلغ</th>
+                <th>وضعیت</th>
+              </tr>
+            </thead>
+            <tbody id="walletTransactions">
+              <tr>
+                <td><b>اعتبار اولیه حساب</b><small>موجودی نمونه</small></td>
+                <td>امروز</td>
+                <td><span class="wallet-type positive">افزایش موجودی</span></td>
+                <td class="positive">+۲۵۰٬۰۰۰ تومان</td>
+                <td><span class="wallet-success">ثبت‌شده</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="wallet-empty" id="walletEmpty" hidden><i class="bi bi-receipt"></i><b>تراکنشی ثبت نشده
+            است</b><span>پس از شارژ کیف پول، سوابق شما اینجا نمایش داده می‌شود.</span></div>
+      </section>
+      <div class="wallet-footnote"><i class="bi bi-info-circle-fill"></i><span>مبالغ این نسخه نمایشی هستند و پرداخت یا
+          انتقال وجه واقعی انجام نمی‌شود.</span></div>
+    </main>
+
+    <main class="main charge-page" id="chargeWalletPage" style="display:none">
+      <section class="charge-heading"><span class="wallet-eyebrow"><i class="bi bi-lightning-charge-fill"></i> افزایش
+          اعتبار حساب</span>
+        <h1>شارژ کیف پول</h1>
+        <p>مبلغ موردنظر را انتخاب کنید تا اعتبار نمایشی حساب شما به‌روزرسانی شود.</p>
+      </section>
+      <div class="charge-layout">
+        <section class="wallet-content-card charge-form-card">
+          <div class="charge-step-title"><span>۱</span>
+            <div>
+              <h2>انتخاب مبلغ شارژ</h2>
+              <p>یکی از مبالغ پیشنهادی را انتخاب کنید یا مبلغ دلخواهتان را وارد کنید.</p>
+            </div>
+          </div>
+          <div class="charge-presets"><button type="button" class="charge-preset" data-charge-amount="50000">۵۰ هزار
+              تومان</button><button type="button" class="charge-preset" data-charge-amount="100000">۱۰۰ هزار
+              تومان</button><button type="button" class="charge-preset selected" data-charge-amount="200000">۲۰۰ هزار
+              تومان</button><button type="button" class="charge-preset" data-charge-amount="500000">۵۰۰ هزار
+              تومان</button></div>
+          <label class="charge-label" for="customChargeAmount">مبلغ دلخواه (تومان)</label>
+          <div class="charge-input-wrap"><input id="customChargeAmount" type="number" min="10000" max="5000000"
+              step="1000" value="200000" inputmode="numeric"><span>تومان</span></div><small class="charge-hint">حداقل
+            مبلغ ۱۰٬۰۰۰ و حداکثر مبلغ ۵٬۰۰۰٬۰۰۰ تومان است.</small>
+          <div class="charge-step-title payment-step"><span>۲</span>
+            <div>
+              <h2>روش پرداخت</h2>
+              <p>درگاه پرداخت در این نسخه به‌صورت نمایشی است.</p>
+            </div>
+          </div>
+          <label class="demo-payment-option"><input type="radio" name="demoPayment" value="gateway" checked><span
+              class="demo-payment-icon"><i class="bi bi-credit-card-2-front-fill"></i></span><span
+              class="demo-payment-text"><b>درگاه پرداخت آزمایشی</b><small>بدون اتصال به بانک و بدون پرداخت
+                واقعی</small></span><i class="bi bi-check-circle-fill demo-payment-check"></i></label>
+          <button class="charge-submit" id="confirmWalletCharge" type="button"><i class="bi bi-lock-fill"></i> تأیید
+            شارژ آزمایشی</button>
+          <p class="charge-secure-note"><i class="bi bi-shield-lock-fill"></i> اطلاعات بانکی یا کارت از شما دریافت
+            نمی‌شود.</p>
+        </section>
+        <aside class="charge-summary-card">
+          <div class="summary-wallet-icon"><i class="bi bi-wallet2"></i></div>
+          <h3>خلاصه شارژ</h3>
+          <div class="charge-summary-row"><span>مبلغ انتخابی</span><b id="chargeSummaryAmount">۲۰۰٬۰۰۰ تومان</b></div>
+          <div class="charge-summary-row"><span>کارمزد</span><b class="summary-free">۰ تومان</b></div>
+          <div class="charge-summary-total"><span>مبلغ نهایی</span><strong id="chargeFinalAmount">۲۰۰٬۰۰۰
+              <small>تومان</small></strong></div>
+          <div class="summary-current-balance"><span>موجودی فعلی</span><b id="chargeCurrentBalance">۲۵۰٬۰۰۰ تومان</b>
+          </div>
+          <div class="summary-after-balance"><span>موجودی پس از شارژ</span><b id="chargeAfterBalance">۴۵۰٬۰۰۰ تومان</b>
+          </div><button class="summary-back-btn" type="button" data-wallet-go-wallet><i class="bi bi-arrow-right"></i>
+            بازگشت به کیف پول</button>
+        </aside>
+      </div>
+    </main>
+
+
+    <main class="main question-upload-page" id="questionUploadPage" style="display:none">
+      <section class="question-upload-hero">
+        <div class="question-upload-copy"><span class="question-upload-eyebrow"><i class="bi bi-stars"></i> مشارکت در
+            تکمیل بانک سؤال</span>
+          <h1>بارگذاری سؤال برای سامانه</h1>
+          <p>سؤال‌های ارزشمندت را برای بررسی و انتشار در آزمون‌ساز ارسال کن.</p>
+        </div>
+        <div class="question-upload-hero-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+      </section>
+      <section class="question-reward-banner">
+        <div class="question-reward-icon"><i class="bi bi-coin"></i></div>
+        <div><strong>با هر سؤال تأییدشده، ۳۰ سکه دریافت کن!</strong><span>پس از بررسی و تأیید سؤال توسط مدیران سامانه،
+            ۳۰ سکه به حساب شما اضافه می‌شود.</span></div><span class="question-reward-value">+۳۰ سکه</span>
+      </section>
+      <div class="question-upload-layout">
+        <section class="question-upload-card">
+          <div class="question-upload-card-head"><span class="question-upload-step">۱</span>
+            <div>
+              <h2>مشخصات سؤال</h2>
+              <p>عنوانی کوتاه و واضح برای سؤال انتخاب کن.</p>
+            </div>
+          </div>
+          <form id="questionSubmissionForm" novalidate>
+            <label class="question-form-label" for="submittedQuestionTitle">عنوان سؤال</label>
+            <input class="form-control question-title-input" id="submittedQuestionTitle" maxlength="100" required
+              placeholder="مثلاً: حل معادله درجه دوم با روش دلتا">
+            <div class="question-upload-card-head question-file-step"><span class="question-upload-step">۲</span>
+              <div>
+                <h2>فایل سؤال</h2>
+                <p>فقط یک تصویر یا یک فایل PDF مجاز است.</p>
+              </div>
+            </div>
+            <input type="file" id="questionAttachment" accept="image/*,.pdf,application/pdf" hidden>
+            <label class="question-dropzone" id="questionDropzone" for="questionAttachment"><span
+                class="question-drop-icon"><i class="bi bi-cloud-arrow-up"></i></span><b>برای انتخاب فایل کلیک
+                کن</b><span>یا فایل را اینجا رها کن</span><small>فرمت‌های مجاز: JPG، PNG، WEBP و PDF · حداکثر ۵
+                مگابایت</small></label>
+            <div class="question-file-preview" id="questionFilePreview" hidden><span
+                class="question-file-preview-icon"><i class="bi bi-file-earmark"></i></span>
+              <div class="question-file-meta"><b id="questionFileName"></b><small id="questionFileSize"></small></div>
+              <button type="button" id="removeQuestionFile" class="question-remove-file" aria-label="حذف فایل"><i
+                  class="bi bi-trash3"></i></button>
+            </div>
+            <p class="question-upload-error" id="questionUploadError" role="alert" hidden></p>
+            <div class="question-upload-actions"><button type="submit" class="question-submit-btn"><i
+                  class="bi bi-send-fill"></i> ارسال سؤال برای بررسی</button><button type="reset"
+                class="question-reset-btn" id="resetQuestionForm">پاک کردن فرم</button></div>
+            <p class="question-upload-note"><i class="bi bi-shield-check"></i> فایل ارسالی فقط برای بررسی محتوای سؤال
+              استفاده می‌شود. از ارسال اطلاعات شخصی خودداری کن.</p>
+          </form>
+        </section>
+        <aside class="question-upload-side">
+          <section class="question-side-card question-how-card">
+            <div class="question-side-title"><i class="bi bi-list-check"></i>
+              <h3>مراحل بررسی سؤال</h3>
+            </div>
+            <ol>
+              <li><span>۱</span>
+                <div><b>ارسال سؤال</b><small>عنوان و فایل سؤال را بارگذاری کن.</small></div>
+              </li>
+              <li><span>۲</span>
+                <div><b>بررسی مدیران</b><small>سؤال از نظر کیفیت و محتوا بررسی می‌شود.</small></div>
+              </li>
+              <li><span>۳</span>
+                <div><b>دریافت پاداش</b><small>پس از تأیید، ۳۰ سکه به حسابت اضافه می‌شود.</small></div>
+              </li>
+            </ol>
+          </section>
+          <section class="question-side-card question-guideline-card">
+            <div class="question-side-title"><i class="bi bi-lightbulb-fill"></i>
+              <h3>راهنمای ارسال</h3>
+            </div>
+            <ul>
+              <li>تصویر واضح و خوانا باشد.</li>
+              <li>سؤال تکراری یا ناقص ارسال نکن.</li>
+              <li>عنوان با محتوای فایل هماهنگ باشد.</li>
+              <li>هر بار فقط یک سؤال ارسال کن.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+      <section class="question-submissions-card">
+        <div class="question-submissions-head">
+          <div>
+            <h2><i class="bi bi-inbox-fill"></i> سؤال‌های ارسال‌شده من</h2>
+            <p>وضعیت آخرین ارسال‌های خود را پیگیری کن.</p>
+          </div><span class="question-submission-count" id="questionSubmissionCount">۰ ارسال</span>
+        </div>
+        <div class="question-submission-list" id="questionSubmissionList">
+          <div class="question-list-empty" id="questionListEmpty"><i class="bi bi-folder2-open"></i><b>هنوز سؤالی ارسال
+              نکرده‌ای</b><span>بعد از ارسال، وضعیت سؤال‌ها در این قسمت نمایش داده می‌شود.</span></div>
+        </div>
+      </section>
+      <div class="question-upload-footnote"><i class="bi bi-info-circle-fill"></i> در این نسخه، درخواست‌ها در همین
+        مرورگر ذخیره می‌شوند. بررسی واقعی مدیران و واریز سکه پس از اتصال سامانه به سرور فعال خواهد شد.</div>
+    </main>
+
+    <main class="main settings-page" id="settingsPage">
+      <section class="settings-card">
+        <div class="settings-title"><i class="bi bi-lock-fill"></i>
+          <h1>امنیت و تغییر رمز عبور</h1>
+        </div>
+        <div class="settings-tab">تغییر کلمه عبور</div>
+        <form id="passwordForm" novalidate>
+          <div class="password-row">
+            <label for="currentPassword">رمز عبور فعلی</label>
+            <div class="password-field"><input id="currentPassword" type="password" autocomplete="current-password"
+                placeholder="رمز عبور فعلی خود را وارد کنید"><button type="button" class="password-toggle"
+                data-toggle-password="currentPassword" aria-label="نمایش رمز"><i
+                  class="bi bi-eye-slash-fill"></i></button></div>
+          </div>
+          <div class="password-row">
+            <label for="newPassword">رمز عبور جدید</label>
+            <div class="password-field"><input id="newPassword" type="password" autocomplete="new-password"
+                placeholder="رمز عبور جدید را وارد کنید"><button type="button" class="password-toggle"
+                data-toggle-password="newPassword" aria-label="نمایش رمز"><i class="bi bi-eye-slash-fill"></i></button>
+            </div>
+          </div>
+          <div class="password-strength" id="passwordStrength" aria-live="polite">
+            <span class="strength-badge" id="strengthBadge">راهنما</span>
+            <div class="strength-track"><span id="strengthBar"></span></div>
+            <div class="password-rules"><span id="ruleLength"><i class="bi bi-circle"></i> حداقل ۸ کاراکتر</span><span
+                id="ruleMix"><i class="bi bi-circle"></i> شامل حروف و اعداد</span></div>
+          </div>
+          <div class="password-row repeat-row">
+            <label for="confirmPassword">تکرار رمز عبور جدید</label>
+            <div class="password-field"><input id="confirmPassword" type="password" autocomplete="new-password"
+                placeholder="رمز عبور جدید را تکرار کنید"><button type="button" class="password-toggle"
+                data-toggle-password="confirmPassword" aria-label="نمایش رمز"><i
+                  class="bi bi-eye-slash-fill"></i></button></div>
+          </div>
+          <p class="form-feedback" id="passwordFeedback" role="status"></p>
+          <div class="settings-actions"><button type="button" class="cancel-settings"
+              id="cancelPassword">انصراف</button><button type="submit" class="save-password"><i
+                class="bi bi-check-lg"></i> ذخیره رمز جدید</button></div>
+        </form>
+      </section>
+    </main>
+    <main class="main reports-page" id="reportsPage">
+      <section class="reports-shell">
+        <div class="reports-title-row">
+          <div><span class="reports-eyebrow">مدیریت و بررسی عملکرد</span>
+            <h1>آزمون‌های برگزارشده <i class="bi bi-clipboard2-check-fill"></i></h1>
+          </div>
+          <div class="reports-title-icon"><i class="bi bi-clipboard2-check"></i></div>
+        </div>
+        <div class="reports-toolbar">
+          <label class="report-search"><i class="bi bi-search"></i><input id="reportSearch" type="search"
+              placeholder="جستجوی آزمون..."></label>
+          <select class="form-select report-class-filter" id="reportClassFilter" aria-label="فیلتر کلاس">
+            <option value="all">همه کلاس‌ها</option>
+            <option>نهم ریاضی ۱</option>
+            <option>دهم ریاضی ۲</option>
+            <option>یازدهم ریاضی ۱</option>
+            <option>دوازدهم ریاضی ۱</option>
+          </select>
+          <div class="report-status-filters" role="group" aria-label="وضعیت تصحیح"><button class="report-filter active"
+              data-report-filter="all"><i class="bi bi-list-ul"></i> همه آزمون‌ها</button><button class="report-filter"
+              data-report-filter="done"><i class="bi bi-check-lg"></i> تصحیح‌شده</button><button
+              class="report-filter pending-filter" data-report-filter="pending"><i class="bi bi-clock"></i> در انتظار
+              تصحیح</button></div>
+        </div>
+        <div class="reports-table-wrap">
+          <table class="reports-table">
+            <thead>
+              <tr>
+                <th>عنوان آزمون</th>
+                <th>کلاس</th>
+                <th>تاریخ برگزاری</th>
+                <th>تعداد شرکت‌کنندگان</th>
+                <th>میانگین نمره</th>
+                <th>وضعیت تصحیح</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="reportRows">
+              <tr data-status="done" data-class="نهم ریاضی ۱" data-title="ریاضی نهم فصل ۴">
+                <td class="report-exam-name">ریاضی نهم فصل ۴</td>
+                <td>نهم ریاضی ۱</td>
+                <td>۱۴۰۴/۰۲/۲۵</td>
+                <td>۳۲ نفر</td>
+                <td class="score-cell">۱۸٫۷۵</td>
+                <td><span class="report-status completed"><i class="bi bi-check-lg"></i> تصحیح‌شده</span></td>
+                <td>
+                  <div class="report-actions"><button class="report-action answer-action"
+                      data-report-action="answers"><i class="bi bi-card-checklist"></i> تصحیح
+                      پاسخ‌برگ‌ها</button><button class="report-action result-action" data-report-action="results"><i
+                        class="bi bi-bar-chart-line-fill"></i> نتایج و کارنامه</button><button
+                      class="report-action paper-action" data-report-action="paper"><i
+                        class="bi bi-file-earmark-pdf"></i> دیدن برگه آزمون</button></div>
+                </td>
+              </tr>
+              <tr data-status="done" data-class="دهم ریاضی ۲" data-title="آزمون میان‌ترم هندسه دهم">
+                <td class="report-exam-name">آزمون میان‌ترم هندسه دهم</td>
+                <td>دهم ریاضی ۲</td>
+                <td>۱۴۰۴/۰۲/۲۰</td>
+                <td>۲۸ نفر</td>
+                <td class="score-cell">۱۷٫۹۰</td>
+                <td><span class="report-status completed"><i class="bi bi-check-lg"></i> تصحیح‌شده</span></td>
+                <td>
+                  <div class="report-actions"><button class="report-action answer-action"
+                      data-report-action="answers"><i class="bi bi-card-checklist"></i> تصحیح
+                      پاسخ‌برگ‌ها</button><button class="report-action result-action" data-report-action="results"><i
+                        class="bi bi-bar-chart-line-fill"></i> نتایج و کارنامه</button><button
+                      class="report-action paper-action" data-report-action="paper"><i
+                        class="bi bi-file-earmark-pdf"></i> دیدن برگه آزمون</button></div>
+                </td>
+              </tr>
+              <tr data-status="pending" data-class="یازدهم ریاضی ۱" data-title="جبر و احتمال یازدهم">
+                <td class="report-exam-name">جبر و احتمال یازدهم</td>
+                <td>یازدهم ریاضی ۱</td>
+                <td>۱۴۰۴/۰۲/۱۵</td>
+                <td>۳۵ نفر</td>
+                <td class="score-cell">۱۹٫۲۰</td>
+                <td><span class="report-status waiting"><i class="bi bi-clock"></i> در انتظار تصحیح</span></td>
+                <td>
+                  <div class="report-actions"><button class="report-action answer-action"
+                      data-report-action="answers"><i class="bi bi-card-checklist"></i> تصحیح
+                      پاسخ‌برگ‌ها</button><button class="report-action result-action" data-report-action="results"><i
+                        class="bi bi-bar-chart-line-fill"></i> نتایج و کارنامه</button><button
+                      class="report-action paper-action" data-report-action="paper"><i
+                        class="bi bi-file-earmark-pdf"></i> دیدن برگه آزمون</button></div>
+                </td>
+              </tr>
+              <tr data-status="done" data-class="دوازدهم ریاضی ۱" data-title="آمار و احتمال دوازدهم">
+                <td class="report-exam-name">آمار و احتمال دوازدهم</td>
+                <td>دوازدهم ریاضی ۱</td>
+                <td>۱۴۰۴/۰۲/۱۰</td>
+                <td>۳۰ نفر</td>
+                <td class="score-cell">۱۸٫۳۵</td>
+                <td><span class="report-status completed"><i class="bi bi-check-lg"></i> تصحیح‌شده</span></td>
+                <td>
+                  <div class="report-actions"><button class="report-action answer-action"
+                      data-report-action="answers"><i class="bi bi-card-checklist"></i> تصحیح
+                      پاسخ‌برگ‌ها</button><button class="report-action result-action" data-report-action="results"><i
+                        class="bi bi-bar-chart-line-fill"></i> نتایج و کارنامه</button><button
+                      class="report-action paper-action" data-report-action="paper"><i
+                        class="bi bi-file-earmark-pdf"></i> دیدن برگه آزمون</button></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="reports-empty" id="reportsEmpty" hidden><i class="bi bi-search"></i><b>آزمونی پیدا
+              نشد</b><span>عبارت جستجو یا فیلترها را تغییر دهید.</span></div>
+        </div>
+        <div class="reports-footer"><span id="reportCount">نمایش ۴ آزمون از ۴ آزمون</span>
+          <div class="report-pagination"><button id="reportPrev" aria-label="صفحه قبل" disabled><i
+                class="bi bi-chevron-right"></i></button><span id="reportPageLabel">۱ از ۱</span><button id="reportNext"
+              aria-label="صفحه بعد" disabled><i class="bi bi-chevron-left"></i></button></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="main grading-page" id="gradingPage" style="display:none">
+      <section class="grading-shell">
+        <div class="grading-title">
+          <h1 id="gradingTitle">تصحیح پاسخ‌برگ‌ها: ریاضی نهم فصل ۴</h1>
+        </div>
+        <div class="grading-toolbar">
+          <button class="grading-save" id="saveGrading"><i class="bi bi-check-lg"></i> ثبت نمره و ذخیره نهایی</button>
+          <button class="grading-nav" id="gradingPrev"><i class="bi bi-chevron-right"></i><span>پاسخ‌برگ
+              قبلی</span></button>
+          <button class="grading-nav" id="gradingNext"><span>پاسخ‌برگ بعدی</span><i
+              class="bi bi-chevron-left"></i></button>
+          <label class="grading-student-select"><span class="visually-hidden">انتخاب دانش‌آموز</span><select
+              id="gradingStudent">
+              <option value="0">دانش‌آموز: علی رضایی (۱ از ۴)</option>
+              <option value="1">دانش‌آموز: مریم حسینی (۲ از ۳۲)</option>
+              <option value="2">دانش‌آموز: محمد کیانی (۳ از ۳۲)</option>
+              <option value="3">دانش‌آموز: سارا محمدی (۴ از ۳۲)</option>
+            </select><i class="bi bi-chevron-down"></i></label>
+        </div>
+        <div class="grading-layout">
+          <section class="grading-side-column">
+            <article class="grading-card score-card">
+              <label for="teacherScore"><i class="bi bi-person-fill"></i> نمره نهایی دبیر</label>
+              <div class="score-input-wrap"><input id="teacherScore" type="number" min="0" max="2" step="0.25"
+                  value="1.75"><span>/ ۲</span></div>
+              <label for="teacherComment" class="comment-label"><i class="bi bi-chat-dots-fill"></i> نظر دبیر
+                (اختیاری)</label>
+              <textarea id="teacherComment" rows="3"
+                placeholder="نظر و توضیحات خود را بنویسید...">حل صحیح است و نمودار به‌درستی رسم شده است.</textarea>
+            </article>
+            <article class="grading-ai-card">
+              <div class="ai-card-head"><strong><i class="bi bi-stars"></i> دستیار هوش مصنوعی AI</strong><span
+                  class="ai-score" id="aiScore"><i class="bi bi-star-fill"></i> نمره پیشنهادی: ۱٫۷۵ از ۲</span></div>
+              <div class="ai-analysis"><b><i class="bi bi-bar-chart-fill"></i> تحلیل و پیشنهاد هوشمند:</b>
+                <p id="aiFeedback">پاسخ دانش‌آموز شامل حل صحیح نامعادله و نمایش مجموعه جواب روی محور است. تنها نکته جزئی
+                  در خوش‌خطی و مرتب‌سازی پاسخ دیده می‌شود.</p>
+              </div>
+              <button type="button" class="apply-ai-score" id="applyAiScore"><i class="bi bi-magic"></i> اعمال نمره
+                پیشنهادی</button>
+            </article>
+          </section>
+          <section class="grading-question-card">
+            <div class="grading-question-head"><b id="gradingQuestionTitle">سؤال ۳: نامعادله زیر را حل کرده و مجموعه
+                جواب را روی محور نمایش دهید.</b></div>
+            <div class="grading-answer-area">
+              <div class="answer-expression" id="answerExpression">x &gt; −1</div>
+              <svg class="answer-numberline" viewBox="0 0 640 180" role="img"
+                aria-label="نمایش مجموعه جواب روی محور اعداد">
+                <defs>
+                  <pattern id="answerHatch" width="18" height="18" patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="18" stroke="#2465ad" stroke-width="3" />
+                  </pattern>
+                </defs>
+                <line x1="55" y1="90" x2="585" y2="90" stroke="#2465ad" stroke-width="3" />
+                <path d="M585 90 l-18 -11 m18 11 l-18 11" fill="none" stroke="#2465ad" stroke-width="3"
+                  stroke-linecap="round" />
+                <rect x="250" y="58" width="270" height="30" fill="url(#answerHatch)" />
+                <circle cx="250" cy="90" r="13" fill="#fff" stroke="#2465ad" stroke-width="4" /><text x="250" y="140"
+                  text-anchor="middle" font-size="25" fill="#174d91">−۱</text>
+              </svg>
+              <div class="answer-caption"><i class="bi bi-info-circle"></i> پاسخ ثبت‌شده دانش‌آموز برای سؤال انتخاب‌شده
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <main class="main result-detail-page" id="resultDetailPage" style="display:none">
+      <div class="result-title-row">
+        <h1 id="resultPageTitle">نتایج و کارنامه آزمون: ریاضی نهم فصل ۴</h1>
+        <div class="result-export-actions">
+          <button class="export-btn export-pdf" id="exportPdf"><i class="bi bi-file-earmark-pdf-fill"></i> خروجی
+            PDF</button>
+          <button class="export-btn export-excel" id="exportExcel"><i class="bi bi-file-earmark-excel-fill"></i> خروجی
+            اکسل (Excel)</button>
+          <button class="export-btn export-word" id="exportWord"><i class="bi bi-file-earmark-word-fill"></i> خروجی ورد
+            (Word)</button>
+        </div>
+      </div>
+      <section class="result-stats">
+        <article class="result-stat">
+          <div class="result-stat-icon trophy"><i class="bi bi-trophy-fill"></i></div><span>میانگین
+            نمره</span><strong>۱۸٫۷۵</strong>
+        </article>
+        <article class="result-stat">
+          <div class="result-stat-icon star"><i class="bi bi-star-fill"></i></div><span>بالاترین
+            نمره</span><strong>۲۰</strong>
+        </article>
+        <article class="result-stat">
+          <div class="result-stat-icon lowest"><i class="bi bi-bar-chart-fill"></i></div><span>پایین‌ترین
+            نمره</span><strong>۱۴</strong>
+        </article>
+        <article class="result-stat">
+          <div class="result-stat-icon pass"><i class="bi bi-check-circle-fill"></i></div><span>نرخ
+            قبولی</span><strong>۹۸٪</strong>
+        </article>
+      </section>
+      <section class="result-table-panel">
+        <div class="result-table-scroll">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>رتبه</th>
+                <th>نام و نام خانوادگی</th>
+                <th>کد ملی</th>
+                <th>تعداد پاسخ درست</th>
+                <th>تعداد پاسخ نادرست</th>
+                <th>نمره نهایی (از ۲۰)</th>
+                <th>وضعیت</th>
+                <th>مشاهده برگه امتحانی</th>
+              </tr>
+            </thead>
+            <tbody id="resultStudentRows">
+              <tr data-name="علی رضایی">
+                <td>۱</td>
+                <td>علی رضایی</td>
+                <td>۱۴۰۴۰۱۰۵۳۷۵</td>
+                <td>۱۸</td>
+                <td>۲</td>
+                <td class="final-score">۲۰</td>
+                <td><span class="result-pass">✓ قبول شده</span></td>
+                <td><button class="view-paper-btn" data-student-paper="علی رضایی"><i class="bi bi-eye-fill"></i> مشاهده
+                    برگه امتحانی</button></td>
+              </tr>
+              <tr data-name="مریم حسینی">
+                <td>۲</td>
+                <td>مریم حسینی</td>
+                <td>۱۴۰۴۰۱۰۵۳۷۶</td>
+                <td>۱۷</td>
+                <td>۳</td>
+                <td class="final-score">۱۹</td>
+                <td><span class="result-pass">✓ قبول شده</span></td>
+                <td><button class="view-paper-btn" data-student-paper="مریم حسینی"><i class="bi bi-eye-fill"></i> مشاهده
+                    برگه امتحانی</button></td>
+              </tr>
+              <tr data-name="محمد کیانی">
+                <td>۳</td>
+                <td>محمد کیانی</td>
+                <td>۱۴۰۴۰۱۰۵۳۷۷</td>
+                <td>۱۶</td>
+                <td>۴</td>
+                <td class="final-score">۱۸</td>
+                <td><span class="result-pass">✓ قبول شده</span></td>
+                <td><button class="view-paper-btn" data-student-paper="محمد کیانی"><i class="bi bi-eye-fill"></i> مشاهده
+                    برگه امتحانی</button></td>
+              </tr>
+              <tr data-name="سارا محمدی">
+                <td>۴</td>
+                <td>سارا محمدی</td>
+                <td>۱۴۰۴۰۱۰۵۳۷۸</td>
+                <td>۱۵</td>
+                <td>۵</td>
+                <td class="final-score">۱۷</td>
+                <td><span class="result-pass">✓ قبول شده</span></td>
+                <td><button class="view-paper-btn" data-student-paper="سارا محمدی"><i class="bi bi-eye-fill"></i> مشاهده
+                    برگه امتحانی</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="result-footer"><span id="resultRowsCount">۴ دانش‌آموز</span>
+          <div class="result-pager"><button id="resultPrev" aria-label="قبلی" disabled><i
+                class="bi bi-chevron-right"></i></button><span id="resultPageInfo">۱ از ۱</span><button id="resultNext"
+              aria-label="بعدی" disabled><i class="bi bi-chevron-left"></i></button></div>
+        </div>
+      </section>
+    </main>
+    <main class="main simple-page students-page" id="studentsPage">
+      <section class="panel students-panel">
+        <div class="students-title">
+          <div class="students-title-icon"><i class="bi bi-people-fill"></i></div>
+          <h1>مدیریت دانش‌آموزان من</h1>
+        </div>
+        <div class="students-actions">
+          <button class="students-action-btn add-student-btn" id="addStudentBtn"><i class="bi bi-plus-lg"></i> افزودن
+            دانش‌آموز جدید</button>
+          <button class="students-action-btn import-students-btn" id="importStudentsBtn"><i
+              class="bi bi-file-earmark-excel-fill"></i> ورود گروهی با اکسل (Excel)</button>
+          <button class="students-action-btn new-class-btn" id="newStudentClassBtn"><i
+              class="bi bi-mortarboard-fill"></i> تعریف کلاس جدید</button>
+          <input type="file" id="studentsExcelFile" accept=".xlsx,.xls,.csv" hidden>
+        </div>
+        <div class="students-filters">
+          <label class="students-filter-label">کلاس:
+            <select class="form-select" id="studentClassFilter">
+              <option value="all">همه کلاس‌ها</option>
+              <option>دهم ریاضی ۱</option>
+              <option>یازدهم تجربی ۲</option>
+              <option>دهم تجربی ۲</option>
+            </select>
+          </label>
+          <select class="form-select students-grade-filter" id="studentGradeFilter" aria-label="پایه تحصیلی">
+            <option value="all">همه پایه‌ها</option>
+            <option>دهم</option>
+            <option>یازدهم</option>
+            <option>دوازدهم</option>
+            <option>نهم</option>
+            <option>هشتم</option>
+          </select>
+          <div class="students-search"><i class="bi bi-search"></i><input id="studentSearch" type="search"
+              placeholder="جستجوی نام، کد ملی، شماره موبایل..."></div>
+        </div>
+        <div class="students-table-wrap">
+          <table class="students-management-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>نام و نام خانوادگی</th>
+                <th>کد ملی</th>
+                <th>کلاس / پایه</th>
+                <th>شماره تماس والدین / دانش‌آموز</th>
+                <th>وضعیت حساب</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+          <div class="students-empty" id="studentsEmpty" hidden><i class="bi bi-search"></i><b>دانش‌آموزی پیدا
+              نشد</b><span>عبارت جستجو یا فیلتر کلاس را تغییر دهید.</span></div>
+        </div>
+        <div class="students-table-footer"><span id="studentsCountText">نمایش ۵ مورد از ۲۴۸ دانش‌آموز</span>
+          <div class="students-pagination"><button id="studentsPrev" aria-label="صفحه قبل"><i
+                class="bi bi-chevron-right"></i></button><span id="studentsPageLabel">۱ از ۱</span><button
+              id="studentsNext" aria-label="صفحه بعد"><i class="bi bi-chevron-left"></i></button></div>
+        </div>
+      </section>
+    </main>
+    <main class="main simple-page" id="helpPage">
+      <section class="panel simple-panel">
+        <div class="simple-heading"><i class="bi bi-question-circle-fill"></i>
+          <h1>راهنما و پشتیبانی</h1>
+        </div>
+        <div class="help-cards"><button data-help="exam"><i class="bi bi-file-earmark-plus"></i><b>ساخت
+              آزمون</b><span>راهنمای ایجاد و مدیریت آزمون</span></button><button data-help="class"><i
+              class="bi bi-camera-video"></i><b>کلاس مجازی</b><span>ورود و مدیریت جلسات آنلاین</span></button><button
+            data-help="account"><i class="bi bi-person-gear"></i><b>حساب کاربری</b><span>امنیت و تنظیمات
+              حساب</span></button></div>
+        <div class="support-note"><b>پاسخ سؤال خود را پیدا نکردید؟</b>
+          <p>از دکمه گفت‌وگوی پشتیبانی در پایین صفحه برای ثبت پیام استفاده کنید.</p><button class="primary-btn"
+            id="openSupport">گفت‌وگو با پشتیبانی</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="main exam-builder-page" id="examBuilderPage">
+      <section class="builder-hero">
+        <div><span class="builder-kicker">فضای طراحی آزمون</span>
+          <h1>ساخت آزمون جدید</h1>
+          <p>در سه مرحله آزمون خود را طراحی، زمان‌بندی و منتشر کنید.</p>
+        </div>
+        <div class="builder-hero-icon"><i class="bi bi-file-earmark-plus-fill"></i></div>
+      </section>
+      <div class="builder-steps" aria-label="مراحل ساخت آزمون"><button type="button" class="builder-step active"
+          data-builder-step="1"><span>۱</span> تنظیمات اولیه و درس</button><button type="button" class="builder-step"
+          data-builder-step="2"><span>۲</span> طراحی و ثبت سؤال‌ها</button><button type="button" class="builder-step"
+          data-builder-step="3"><span>۳</span> تنظیم و پیش‌نمایش آزمون</button></div>
+      <div class="builder-layout">
+        <section class="panel builder-form-panel">
+          <form id="fullExamForm" novalidate>
+            <div class="builder-stage active" data-stage="1">
+              <div class="builder-section-title"><i class="bi bi-sliders"></i>
+                <div>
+                  <h2>تنظیمات اولیه و درس</h2>
+                  <p>اطلاعات اصلی آزمون را مشخص کنید.</p>
+                </div>
+              </div>
+              <div class="builder-grid">
+                <div class="builder-field wide"><label for="fullExamTitle">عنوان آزمون *</label><input
+                    id="fullExamTitle" class="form-control" required placeholder="مثلاً آزمون فصل چهارم ریاضی"></div>
+                <div class="builder-field"><label for="fullExamGrade">پایه تحصیلی *</label><select id="fullExamGrade"
+                    class="form-select">
+                    <option>هشتم</option>
+                    <option selected>نهم</option>
+                    <option>دهم</option>
+                    <option>یازدهم</option>
+                    <option>دوازدهم</option>
+                  </select></div>
+                <div class="builder-field"><label for="fullExamSubject">درس *</label><select id="fullExamSubject"
+                    class="form-select">
+                    <option>ریاضی</option>
+                    <option>علوم</option>
+                    <option>فارسی</option>
+                    <option>عربی</option>
+                    <option>زبان انگلیسی</option>
+                    <option>مطالعات اجتماعی</option>
+                    <option>فیزیک</option>
+                    <option>هندسه</option>
+                  </select></div>
+                <div class="builder-field"><label for="fullExamType">نوع پیش‌فرض سؤال</label><select id="fullExamType"
+                    class="form-select">
+                    <option>چهارگزینه‌ای</option>
+                    <option>تشریحی</option>
+                    <option>صحیح/غلط</option>
+                    <option>جای خالی</option>
+                    <option>ترکیبی</option>
+                  </select></div>
+                <div class="builder-field"><label for="fullExamDuration">مدت آزمون (دقیقه)</label><input
+                    id="fullExamDuration" type="number" class="form-control" min="5" max="240" value="۴۵" required>
+                </div>
+              </div>
+              <div class="builder-stage-actions"><button type="button" class="publish-exam-btn"
+                  data-next-stage="2">مرحله بعد: طراحی سؤال‌ها <i class="bi bi-arrow-left"></i></button></div>
+            </div>
+            <div class="builder-stage" data-stage="2">
+              <div class="builder-section-title"><i class="bi bi-card-checklist"></i>
+                <div>
+                  <h2>طراحی و ثبت دستی سؤال‌ها</h2>
+                  <p>سؤال‌ها را بنویسید و پاسخ صحیح را تعیین کنید.</p>
+                </div>
+              </div>
+              <div class="question-builder-head">
+                <div>
+                  <h2>سؤال‌های آزمون</h2>
+                  <p>می‌توانید سؤال جدید اضافه یا سؤال‌های قبلی را حذف کنید.</p>
+                </div><button type="button" class="add-question-btn" id="addQuestion"><i class="bi bi-plus-lg"></i>
+                  افزودن سؤال</button>
+              </div>
+              <div id="questionList">
+                <article class="question-card" data-question>
+                  <div class="question-card-head"><b>سؤال ۱</b><button type="button" class="remove-question"
+                      title="حذف سؤال"><i class="bi bi-trash3"></i></button></div><input
+                    class="form-control question-text" required placeholder="متن سؤال را بنویسید...">
+                  <div class="question-options"><input class="form-control" placeholder="گزینه اول"><input
+                      class="form-control" placeholder="گزینه دوم"><input class="form-control"
+                      placeholder="گزینه سوم"><input class="form-control" placeholder="گزینه چهارم"></div><label
+                    class="correct-answer-label">پاسخ صحیح</label><select class="form-select correct-answer">
+                    <option value="1">گزینه اول</option>
+                    <option value="2">گزینه دوم</option>
+                    <option value="3">گزینه سوم</option>
+                    <option value="4">گزینه چهارم</option>
+                  </select>
+                  <div class="builder-field mt-3"><label>بارم سؤال</label><input class="form-control question-score"
+                      type="number" min="0" step="0.25" value="۱"></div>
+                </article>
+              </div>
+              <div class="builder-stage-actions"><button type="button" class="btn btn-light rounded-pill px-4"
+                  data-prev-stage="1">بازگشت</button><button type="button" class="publish-exam-btn"
+                  data-next-stage="3">مرحله بعد: تنظیمات نهایی <i class="bi bi-arrow-left"></i></button></div>
+            </div>
+            <div class="builder-stage" data-stage="3">
+              <div class="builder-section-title"><i class="bi bi-calendar2-check"></i>
+                <div>
+                  <h2>تنظیمات نهایی آزمون</h2>
+                  <p>زمان برگزاری و سطح دسترسی را تعیین کنید.</p>
+                </div>
+              </div>
+              <div class="builder-grid">
+                <div class="builder-field"><label for="examStartDate">تاریخ شروع آزمون *</label><input
+                    class="form-control" id="examStartDate" type="date" required></div>
+                <div class="builder-field"><label for="examStartTime">ساعت شروع *</label><input class="form-control"
+                    id="examStartTime" type="time" value="09:00" required></div>
+                <div class="builder-field"><label for="examEndDate">تاریخ پایان آزمون *</label><input
+                    class="form-control" id="examEndDate" type="date" required></div>
+                <div class="builder-field"><label for="examEndTime">ساعت پایان *</label><input class="form-control"
+                    id="examEndTime" type="time" value="11:00" required></div>
+              </div>
+              <div class="builder-setting"><label><span><b>زمان شناور</b><small>هر دانش‌آموز از زمان ورود خودش زمان
+                      آزمون را آغاز می‌کند.</small></span><input type="checkbox" id="examFloatingTime" checked></label>
+              </div>
+              <div class="builder-setting"><label><span><b>دسترسی مهمان</b><small>امکان شرکت در آزمون بدون ورود به حساب
+                      کاربری.</small></span><input type="checkbox" id="examGuestAccess"></label></div>
+              <div class="builder-grid mt-3">
+                <div class="builder-field"><label for="examAllowedFrom">ساعات مجاز ورود - از ساعت</label><input
+                    class="form-control" type="time" id="examAllowedFrom" value="08:00"></div>
+                <div class="builder-field"><label for="examAllowedTo">تا ساعت</label><input class="form-control"
+                    type="time" id="examAllowedTo" value="20:00"></div>
+              </div>
+              <div class="exam-link-preview"><b><i class="bi bi-link-45deg"></i> لینک آزمون پس از ثبت ساخته می‌شود</b>
+                <p id="generatedExamLink">پس از ثبت نهایی، لینک اختصاصی این آزمون در این قسمت نمایش داده می‌شود.</p>
+                <button type="button" class="btn btn-outline-primary rounded-pill" id="copyGeneratedLink" disabled><i
+                    class="bi bi-copy"></i> کپی لینک</button>
+              </div>
+              <div class="builder-stage-actions"><button type="button" class="btn btn-light rounded-pill px-4"
+                  data-prev-stage="2">بازگشت</button><button type="submit" class="publish-exam-btn"><i
+                    class="bi bi-check2-circle"></i> ثبت آزمون و ساخت لینک آزمون</button></div>
+            </div>
+          </form>
+        </section>
+        <aside class="builder-side">
+          <div class="panel builder-summary">
+            <div class="summary-icon"><i class="bi bi-clipboard2-check"></i></div>
+            <h3>خلاصه آزمون</h3>
+            <div class="summary-line"><span>تعداد سؤال‌ها</span><b id="questionCount">۱ سؤال</b></div>
+            <div class="summary-line"><span>زمان آزمون</span><b id="durationSummary">۴۵ دقیقه</b></div>
+            <div class="summary-line"><span>نوع آزمون</span><b id="typeSummary">چهارگزینه‌ای</b></div>
+          </div>
+          <div class="builder-tip"><i class="bi bi-lightbulb-fill"></i><b>نکته آموزشی</b>
+            <p>پیش از انتشار، پاسخ‌ها و زمان‌بندی آزمون را بررسی کنید.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <main class="main classes-page" id="classesPage">
+      <h1 class="heading">مدیریت کلاس‌های مجازی و جلسات آنلاین</h1>
+      <div class="new-row"><button class="primary-btn" data-bs-toggle="modal" data-bs-target="#createModal"><i
+            class="bi bi-camera-video-fill ms-2"></i>+ تعریف کلاس آنلاین جدید</button></div>
+      <section class="stats">
+        <div class="stat green">
+          <div class="stat-copy"><span class="stat-label">مجموع ساعات آموزش</span><strong class="stat-value"
+              id="hoursValue">۳۸ ساعت</strong></div>
+          <div class="stat-icon"><i class="bi bi-clock"></i></div>
+        </div>
+        <div class="stat">
+          <div class="stat-copy"><span class="stat-label">جلسات برگزار شده</span><strong class="stat-value"
+              id="sessionsValue">۲۴ جلسه</strong></div>
+          <div class="stat-icon"><i class="bi bi-calendar2-check"></i></div>
+        </div>
+        <div class="stat red">
+          <div class="stat-copy"><span class="stat-label">جلسه در حال برگزاری</span><strong class="stat-value">۱ کلاس
+              فعال</strong></div>
+          <div class="stat-icon"><i class="bi bi-broadcast-pin"></i></div><span class="live-pill"><i
+              class="bi bi-circle-fill"></i> زنده <i class="bi bi-circle-fill"></i></span>
+        </div>
+      </section>
+      <section class="live-card">
+        <div class="live-info">
+          <div class="laptop"><i class="bi bi-laptop"></i></div>
+          <div>
+            <div class="live-title">جلسه رفع اشکال و حل تمرین ریاضی نهم - فصل ۴ <span class="live-pill me-2">زنده <i
+                  class="bi bi-circle-fill"></i></span></div>
+            <div class="live-meta">کلاس: نهم ریاضی ۱ &nbsp; | &nbsp; زمان: هماهنگ‌کننده (۱۱:۰۰ الی ۱۲:۳۰) &nbsp; |
+              &nbsp; حاضرین: ۲۳ از ۲۵ دانش‌آموز</div>
+          </div>
+        </div>
+        <div class="live-actions"><button class="action-btn green-btn" id="joinBtn"><i
+              class="bi bi-camera-video-fill ms-2"></i>ورود مستقیم به کلاس (اسکای‌روم)</button><button
+            class="action-btn outline-blue" id="copyBtn"><i class="bi bi-link-45deg ms-2"></i>کپی لینک ورود
+            دانش‌آموزان</button></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><i class="bi bi-play-btn"></i> جلسات پیش‌رو و آرشیو ویدیوهای ضبط‌شده</div>
+          <div class="filters"><button class="filter active" data-filter="all">همه جلسات</button><button class="filter"
+              data-filter="upcoming">پیش‌رو</button><button class="filter" data-filter="archive">آرشیو
+              (ضبط‌شده)</button></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان جلسه</th>
+                <th>کلاس</th>
+                <th>تاریخ و ساعت</th>
+                <th>وضعیت</th>
+                <th>ویدیو ضبط‌شده</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="sessionRows">
+              <tr data-kind="upcoming">
+                <td>تدریس مبحث توان و ریشه</td>
+                <td>نهم ریاضی ۱</td>
+                <td>۱۴۰۴/۰۲/۲۸ - ۱۰:۰۰</td>
+                <td><span class="status scheduled"><i class="bi bi-clock"></i> برنامه‌ریزی شده</span></td>
+                <td>—</td>
+                <td><button class="table-btn start" data-action="start"><i class="bi bi-play-fill"></i> شروع
+                    جلسه</button></td>
+              </tr>
+              <tr data-kind="archive">
+                <td>جمع‌بندی هندسه تحلیلی</td>
+                <td>دهم ریاضی ۲</td>
+                <td>۱۴۰۴/۰۲/۲۴ - ۱۶:۰۰</td>
+                <td><span class="status done"><i class="bi bi-check-lg"></i> پایان‌یافته</span></td>
+                <td><button class="table-btn watch" data-action="watch"><i class="bi bi-play-circle"></i> مشاهده فیلم
+                    ضبط‌شده</button></td>
+                <td><button class="table-btn download" data-action="download"><i class="bi bi-download"></i> دانلود حضور
+                    و غیاب</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty-note" id="emptyNote">جلسه‌ای در این دسته وجود ندارد.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <button class="chat-fab" id="chatFab" aria-label="گفتگو"><i class="bi bi-chat-dots-fill"></i></button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">پشتیبانی آزمون‌ساز <button class="btn btn-sm text-white float-start" id="closeChat"><i
+          class="bi bi-x-lg"></i></button></div>
+    <div class="chat-body" id="chatMessages">سلام! چطور می‌توانیم کمکتان کنیم؟</div>
+    <div class="chat-send"><input id="chatInput" placeholder="پیام خود را بنویسید..."><button class="btn btn-primary"
+        id="sendChat"><i class="bi bi-send"></i></button></div>
+  </div>
+  <div class="toast-area" id="toastArea"></div>
+
+
+
+  <div class="modal fade" id="myExamInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content my-exam-modal">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="myExamInfoTitle">اطلاعات آزمون</h5><button type="button"
+            class="btn-close me-auto ms-0" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body" id="myExamInfoBody"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-primary rounded-pill px-4"
+            data-bs-dismiss="modal">متوجه شدم</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-paper-modal" id="examPaperModal" aria-hidden="true">
+    <div class="exam-paper-backdrop" data-close-paper></div>
+    <section class="exam-paper-dialog" role="dialog" aria-modal="true" aria-labelledby="paperTitle">
+      <header class="paper-header">
+        <h2 id="paperTitle">برگه امتحانی: ریاضی نهم فصل ۴</h2>
+        <div class="paper-tools">
+          <button class="paper-download" id="downloadPaper"><i class="bi bi-file-earmark-pdf-fill"></i> دانلود برگه
+            PDF</button>
+          <button class="paper-print" id="printPaper"><i class="bi bi-printer-fill"></i> چاپ برگه</button>
+          <button class="paper-close" type="button" aria-label="بستن" data-close-paper><i
+              class="bi bi-x-lg"></i></button>
+        </div>
+      </header>
+      <div class="paper-scroll" id="paperPrintable">
+        <div class="paper-meta">
+          <div class="paper-brand"><i class="bi bi-mortarboard-fill"></i><b>آزمون‌ساز آنلاین</b></div>
+          <div><small>نام دانش‌آموز</small><strong>علی رضایی</strong></div>
+          <div><small>کد ملی</small><strong>۱۴۰۴۰۱۰۲۳۵</strong></div>
+          <div><small>کلاس</small><strong id="paperClass">نهم ریاضی ۱</strong></div>
+          <div><small>تاریخ برگزاری</small><strong id="paperDate">۱۴۰۴/۰۲/۲۵</strong></div>
+          <div class="paper-total"><small><i class="bi bi-trophy-fill"></i> نمره نهایی</small><strong>۲۰ از ۲۰</strong>
+          </div>
+        </div>
+        <div class="paper-question">
+          <div class="paper-q-head"><span class="paper-q-number">۱.</span><b>سؤال ۱ (تستی - ۱ نمره): حاصل عبارت ۲x + ۵ =
+              ۲x + ۱۳ کدام است؟</b><span class="paper-correct"><i class="bi bi-check-lg"></i> پاسخ صحیح (۱ از ۱)</span>
+          </div>
+          <div class="paper-options"><span>x = ۲ (۱)</span><span class="chosen">x = ۴ (۲) <i
+                class="bi bi-check-circle-fill"></i></span><span>x = ۶ (۳)</span><span>x = ۸ (۴)</span></div>
+        </div>
+        <div class="paper-question">
+          <div class="paper-q-head"><span class="paper-q-number">۲.</span><b>سؤال ۲ (صحیح/غلط - ۱ نمره): هر مربع یک
+              مستطیل است.</b><span class="paper-correct"><i class="bi bi-check-lg"></i> پاسخ صحیح (۱ از ۱)</span></div>
+          <div class="paper-options"><span class="chosen">صحیح <i
+                class="bi bi-check-circle-fill"></i></span><span>غلط</span></div>
+        </div>
+        <div class="paper-question">
+          <div class="paper-q-head"><span class="paper-q-number">۳.</span><b>سؤال ۳ (تشریحی - ۲ نمره): نامعادله ۲x − ۲
+              &gt; ۰ را حل کرده و روی محور نمایش دهید.</b><span class="paper-correct"><i class="bi bi-check-lg"></i> ۲
+              از ۲</span></div>
+          <div class="paper-answer"><b>x &gt; ۱</b>
+            <div class="number-line"><span></span><i></i><span></span></div><small>نظر دبیر: راه‌حل بسیار دقیق و مرتب
+              است.</small>
+          </div>
+        </div>
+        <div class="paper-question">
+          <div class="paper-q-head"><span class="paper-q-number">۴.</span><b>سؤال ۴ (جای خالی - ۱ نمره): عدد ۳ یک عدد
+              ........ است.</b><span class="paper-correct"><i class="bi bi-check-lg"></i> پاسخ صحیح (۱ از ۱)</span>
+          </div>
+          <div class="paper-fill-answer">فرد</div>
+        </div>
+      </div>
+      <footer class="paper-footer"><span><i class="bi bi-info-circle"></i> این برگه نمونه‌ای از نمایش پاسخ‌ها و تصحیح
+          دبیر است.</span><button type="button" data-close-paper>بستن برگه</button></footer>
+    </section>
+  </div>
+
+  <div class="modal fade" id="studentEditModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content student-modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="studentModalTitle">افزودن دانش‌آموز جدید</h5><button type="button"
+            class="btn-close me-auto ms-0" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <form id="studentEditForm">
+          <div class="modal-body">
+            <input type="hidden" id="studentRecordId">
+            <div class="student-form-grid">
+              <div><label class="form-label" for="studentFullName">نام و نام خانوادگی</label><input class="form-control"
+                  id="studentFullName" required placeholder="نام دانش‌آموز"></div>
+              <div><label class="form-label" for="studentNationalCode">کد ملی</label><input class="form-control"
+                  id="studentNationalCode" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم"></div>
+              <div><label class="form-label" for="studentClassName">کلاس / پایه</label><select class="form-select"
+                  id="studentClassName">
+                  <option>دهم ریاضی ۱</option>
+                  <option>یازدهم تجربی ۲</option>
+                  <option>دهم تجربی ۲</option>
+                  <option>نهم ریاضی ۱</option>
+                  <option>هشتم ریاضی ۱</option>
+                </select></div>
+              <div><label class="form-label" for="studentPhone">شماره تماس</label><input class="form-control"
+                  id="studentPhone" inputmode="tel" placeholder="۰۹۱۲..."></div>
+              <div><label class="form-label" for="studentAccountStatus">وضعیت حساب</label><select class="form-select"
+                  id="studentAccountStatus">
+                  <option value="active">فعال</option>
+                  <option value="inactive">غیرفعال</option>
+                </select></div>
+            </div>
+            <div class="form-text mt-3">اطلاعات در همین مرورگر ذخیره می‌شود.</div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-4"
+              data-bs-dismiss="modal">انصراف</button><button type="submit"
+              class="btn btn-primary rounded-pill px-4">ذخیره اطلاعات</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="studentClassModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">تعریف کلاس جدید</h5><button type="button" class="btn-close me-auto ms-0"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <form id="studentClassForm">
+          <div class="modal-body"><label class="form-label" for="newStudentClassName">نام کلاس</label><input
+              class="form-control" id="newStudentClassName" required placeholder="مثلاً دوازدهم ریاضی ۱">
+            <div class="form-text mt-2">کلاس جدید به فهرست فیلترها اضافه می‌شود.</div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-4"
+              data-bs-dismiss="modal">انصراف</button><button type="submit" class="btn btn-primary rounded-pill px-4">ثبت
+              کلاس</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="examModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">ساخت آزمون جدید</h5><button type="button" class="btn-close me-auto ms-0"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <form id="examForm">
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label">عنوان آزمون</label><input class="form-control" id="examTitle"
+                required placeholder="مثلاً آزمون فصل چهارم ریاضی"></div>
+            <div class="mb-3"><label class="form-label">پایه / کلاس</label><select class="form-select" id="examGrade">
+                <option>نهم ریاضی</option>
+                <option>دهم هندسه</option>
+                <option>هشتم ریاضی</option>
+              </select></div>
+            <div class="mb-3"><label class="form-label">تعداد سؤال</label><input type="number" class="form-control"
+                id="examQuestions" min="1" max="100" value="20" required></div>
+            <div class="form-text">در این نسخه نمایشی، آزمون در فهرست آزمون‌های اخیر ذخیره می‌شود.</div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-4"
+              data-bs-dismiss="modal">انصراف</button><button class="btn btn-primary rounded-pill px-4"
+              type="submit">ساخت آزمون</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="createModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">تعریف کلاس آنلاین جدید</h5><button type="button"
+            class="btn-close me-auto ms-0" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="createForm">
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label">عنوان جلسه</label><input class="form-control" id="classTitle"
+                required placeholder="مثلاً حل تمرین فصل پنجم"></div>
+            <div class="row">
+              <div class="col-md-6 mb-3"><label class="form-label">نام کلاس</label><select class="form-select"
+                  id="className">
+                  <option>نهم ریاضی ۱</option>
+                  <option>دهم ریاضی ۲</option>
+                  <option>هشتم ریاضی ۱</option>
+                </select></div>
+              <div class="col-md-6 mb-3"><label class="form-label">تاریخ برگزاری</label><input class="form-control"
+                  id="classDate" type="date" required></div>
+            </div>
+            <div class="mb-2"><label class="form-label">ساعت شروع</label><input class="form-control" type="time"
+                id="classTime" value="10:00" required></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-4"
+              data-bs-dismiss="modal">انصراف</button><button class="btn btn-primary rounded-pill px-4"
+              type="submit">ایجاد جلسه</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="infoModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="infoTitle">جزئیات</h5><button type="button" class="btn-close me-auto ms-0"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="infoBody"></div>
+        <div class="modal-footer"><button class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">متوجه
+            شدم</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
