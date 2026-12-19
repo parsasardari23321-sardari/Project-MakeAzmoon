@@ -182,7 +182,39 @@ refreshQuestionCards();
   modal.querySelectorAll('[data-close-paper]').forEach(btn => btn.addEventListener('click', close));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) close() });
   $('#printPaper')?.addEventListener('click', () => window.print());
-  $('#downloadPaper')?.addEventListener('click', () => { notify('برای ذخیره PDF، در پنجره چاپ گزینه «ذخیره به‌صورت PDF» را انتخاب کنید.'); window.print() });
+  $('#downloadPaper')?.addEventListener('click', async () => {
+    const printable = $('#paperPrintable');
+    if (!printable) return;
+    if (typeof window.html2pdf !== 'function') {
+      notify('ابزار ساخت PDF بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.');
+      return;
+    }
+    const button = $('#downloadPaper');
+    const original = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = '<i class="bi bi-hourglass-split"></i> در حال آماده‌سازی PDF...';
+    const title = ($('#paperTitle')?.textContent || 'برگه-آزمون')
+      .replace(/^برگه امتحانی:\\s*/, '')
+      .replace(/[\\\\/:*?"<>|]+/g, '-')
+      .trim();
+    try {
+      await window.html2pdf().set({
+        margin: [8, 8, 8, 8],
+        filename: (title || 'برگه-آزمون') + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
+      }).from(printable).save();
+      notify('فایل PDF با موفقیت دانلود شد.');
+    } catch (error) {
+      console.error('PDF export failed:', error);
+      notify('ساخت فایل PDF ناموفق بود. دوباره تلاش کنید.');
+    } finally {
+      button.disabled = false;
+      button.innerHTML = original;
+    }
+  });
 })();
 
 
@@ -203,15 +235,19 @@ refreshQuestionCards();
   $('#resultPrev')?.addEventListener('click', () => { pageNo--; render() });
   $('#resultNext')?.addEventListener('click', () => { pageNo++; render() });
   body.addEventListener('click', e => {
-    const btn = e.target.closest('[data-student-paper]'); if (!btn) return;
-    const name = btn.dataset.studentPaper, row = btn.closest('tr');
-    info('برگه امتحانی | ' + name,
-      'آزمون: ' + ($('#resultPageTitle')?.textContent.replace('نتایج و کارنامه آزمون: ', '') || 'ریاضی نهم فصل ۴') +
-      '\\nنام دانش‌آموز: ' + name +
-      '\\nتعداد پاسخ درست: ' + row.cells[3].textContent +
-      '\\nتعداد پاسخ نادرست: ' + row.cells[4].textContent +
-      '\\nنمره نهایی: ' + row.querySelector('.final-score').textContent +
-      '\\nوضعیت: قبول شده');
+    const btn = e.target.closest('[data-result-paper]'); if (!btn) return;
+    const examTitle = $('#resultPageTitle')?.textContent.replace('نتایج و کارنامه آزمون: ', '') || 'ریاضی نهم فصل ۴';
+    const reportRow = [...document.querySelectorAll('#reportRows tr')].find(row => row.dataset.title === examTitle);
+    const modal = $('#examPaperModal');
+    if (!modal) return;
+    $('#paperTitle').textContent = 'برگه امتحانی: ' + examTitle;
+    $('#paperClass').textContent = reportRow?.dataset.class || '—';
+    $('#paperDate').textContent = reportRow?.cells[2]?.textContent || '—';
+    const studentNameField = modal.querySelector('.paper-meta > div:nth-child(2) strong');
+    if (studentNameField) studentNameField.textContent = btn.dataset.resultPaper;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   });
   function exportTable(ext, mime, content) {
     const blob = new Blob(['\\ufeff', content], { type: mime });
