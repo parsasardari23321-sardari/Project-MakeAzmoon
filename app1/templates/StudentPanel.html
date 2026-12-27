@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#eef7ff" name="theme-color"/>
+<title>آزمون‌ساز آنلاین | پنل یکپارچه</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="StudentPanel.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell">
+<aside aria-label="منوی اصلی" class="sidebar" id="sidebar">
+<div class="mobile-brand">
+<span class="brand-mark">🎓</span><strong>آزمون‌ساز آنلاین</strong>
+<button aria-label="بستن منو" class="icon-button close-menu" id="closeMenu">×</button>
+</div>
+<nav aria-label="منوی اصلی" class="side-nav">
+<a aria-label="خانه" class="nav-item" data-page="index.html" data-route="index.html" href="#" title="خانه"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg><span>خانه</span></a>
+<a aria-label="آزمون‌ها" class="nav-item" data-page="automatic-exam.html,simulated-exams.html,take-exam.html,exam-result.html" data-route="automatic-exam.html" href="#" title="آزمون‌ها"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>آزمون‌ها</span></a>
+<a aria-label="گزارش عملکرد" class="nav-item" data-page="smart-consultation.html" data-route="smart-consultation.html" href="#" title="گزارش عملکرد"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20V2h4v18"></path></svg><span>گزارش عملکرد</span></a>
+<a aria-label="مشاوره تحصیلی" class="nav-item" data-page="academic-consultation.html" data-route="academic-consultation.html" href="#" title="مشاوره تحصیلی"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.2 2.4-5 6-5s6 1.8 6 5M17 11a3 3 0 1 0 0-6M17 15c2.5 0 4 1.4 4 4"></path></svg><span>مشاوره</span></a>
+<a aria-label="کیف پول" class="nav-item" data-page="wallet.html" data-route="wallet.html" href="#" title="کیف پول"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="6"></rect><path d="M3 9h18M16 14h.01M7 6V4a2 2 0 0 1 2-2h9"></path></svg><span>کیف پول</span></a>
+<button aria-label="راهنما" class="nav-item help-nav" data-open-help="" title="راهنما" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.2 1.1-2 1.4-2 3M12 17.5v.1"></path></svg><span>راهنما</span></button>
+</nav>
+</aside>
+<main class="main-area" id="dashboard"><section class="spa-page" data-page-id="index.html">
+<header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile" id="profileToggle">
+<div class="avatar">👦🏻</div>
+<button aria-expanded="false" class="profile-name">دانش‌آموز | آرین محمدی <span class="chevron">⌄</span></button>
+<div class="profile-menu" id="profileMenu"><a href="#profile">پروفایل من</a><a href="#settings">تنظیمات حساب</a><a href="#logout">خروج از حساب</a></div>
+</div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton">
+<svg viewbox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><i></i>
+</button>
+<div class="breadcrumbs"><span>دانش‌آموز</span><b>›</b><strong>داشبورد</strong></div>
+<a class="brand" href="#dashboard"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="welcome-banner">
+<div aria-hidden="true" class="welcome-art">
+<div class="book-stack"><span></span><span></span><span></span></div>
+<div class="laptop"><div class="screen"><b>✓</b><i></i><b>✓</b><i></i><b>✓</b><i></i></div><div class="base"></div></div>
+<div class="cap">🎓</div>
+<span class="spark s1">⌁</span><span class="spark s2">✦</span>
+</div>
+<div class="welcome-copy">
+<h1>خوش آمدید، دانش‌آموز عزیز!</h1>
+<p>برای پیشرفت و یادگیری، از امکانات آزمون‌ساز استفاده کن.</p>
+<button class="primary-button" id="smartStart">＋ مشاهده آزمون جدید با هوش مصنوعی</button>
+</div>
+</section>
+<section aria-label="دسترسی سریع" class="quick-grid" id="quick-access">
+<a class="quick-card" href="academic-consultation.html"><strong>مشاوره تحصیلی</strong><span class="quick-illustration headset">🎧</span><span class="round-arrow">➜</span></a>
+<a class="quick-card" href="smart-consultation.html"><strong>مشاوره هوشمند</strong><span class="quick-illustration robot">🤖</span><span class="round-arrow">➜</span></a>
+<a class="quick-card" href="#recent-exams"><strong>آزمون‌های داده‌شده</strong><span class="quick-illustration clipboard">📋</span><span class="round-arrow">➜</span></a>
+<a class="quick-card" href="simulated-exams.html"><strong>آزمون شبیه‌سازی‌شده<br/><small>(شبه‌نهایی)</small></strong><span class="quick-illustration trophy">🏆</span><span class="round-arrow">➜</span></a>
+<a class="quick-card" href="automatic-exam.html"><strong>آزمون اتومات سایت</strong><span class="quick-illustration laptop-icon">💻</span><span class="round-arrow">➜</span></a>
+</section>
+<section class="wallet-panel panel" id="wallet">
+<div class="wallet-heading"><span class="wallet-symbol">▣</span><h2><a class="wallet-title-link" href="wallet.html">کیف پول و افزایش اعتبار</a></h2></div>
+<div class="wallet-content">
+<div class="balance-box">
+<div class="wallet-emoji">👛</div><div><span>موجودی فعلی کیف پول</span><strong>۲۵۰,۰۰۰ تومان</strong></div>
+</div>
+<div class="amount-picker">
+<label>مبلغ افزایش اعتبار</label>
+<div class="amount-options">
+<button data-amount="50000">۵۰,۰۰۰</button>
+<button class="selected" data-amount="100000">۱۰۰,۰۰۰</button>
+<button data-amount="200000">۲۰۰,۰۰۰</button>
+<button data-amount="500000">۵۰۰,۰۰۰</button>
+</div>
+</div>
+<div class="gateway">
+<label for="gatewaySelect">درگاه پرداخت</label>
+<div class="select-wrap"><select id="gatewaySelect"><option>پرداخت امن زرین‌پال</option><option>درگاه پرداخت سامان</option><option>درگاه پرداخت ملت</option></select><span>💳</span></div>
+</div>
+<a class="pay-button" href="wallet.html" id="payButton" style="display:block;text-align:center;text-decoration:none">پرداخت و شارژ کیف پول <span>▣</span></a>
+</div>
+</section>
+<section class="transactions panel" id="transactions">
+<div class="section-heading"><h2>تاریخچه تراکنش‌ها</h2><span class="history-icon">◷</span></div>
+<div class="table-scroll">
+<table>
+<thead><tr><th>وضعیت</th><th>مبلغ</th><th>تاریخ و ساعت</th><th>توضیحات</th></tr></thead>
+<tbody id="transactionRows">
+<tr><td><span class="status">● موفق</span></td><td>۱۰۰,۰۰۰ تومان</td><td>۱۴۰۴/۰۲/۲۸ - ۱۰:۰۰</td><td>افزایش اعتبار کیف پول</td></tr>
+<tr><td><span class="status">● موفق</span></td><td>۵۰,۰۰۰ تومان</td><td>۱۴۰۴/۰۲/۲۷ - ۱۶:۰۰</td><td>پرداخت هزینه آزمون</td></tr>
+<tr><td><span class="status">● موفق</span></td><td>۲۰۰,۰۰۰ تومان</td><td>۱۴۰۴/۰۲/۲۵ - ۱۴:۳۰</td><td>افزایش اعتبار کیف پول</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="recent-panel panel" id="recent-exams">
+<div class="section-heading"><h2>آزمون‌های اخیر شما</h2><a href="automatic-exam.html">مشاهده همه</a></div>
+<div class="recent-exam-item">
+<div aria-hidden="true" class="recent-exam-icon">📘</div>
+<div class="recent-exam-info">
+<strong>آزمون فصل ۲ ریاضی</strong>
+<span>ریاضی <i>•</i> ۱۴۰۴/۰۲/۲۷ - ۱۵:۰۰ <i>•</i> ۲۰ دقیقه</span>
+</div>
+<div class="recent-exam-score"><strong>۱۶ از ۲۰</strong><span>نمره آزمون</span></div>
+<a class="recent-exam-link" href="exam-result.html">مشاهده جزئیات <span>←</span></a>
+</div>
+</section>
+<footer id="help">آزمون‌ساز آنلاین <span>•</span> مسیر یادگیری هوشمند</footer>
+</section><section class="spa-page" data-page-id="academic-consultation.html" hidden="True"><header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile"><div class="avatar">👦🏻</div><span class="profile-name">دانش‌آموز | آرین محمدی</span></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton">🔔</button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد دانش‌آموز</a><b>›</b><strong>مشاوره تحصیلی</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="exam-banner"><div><h1>مشاوره تحصیلی</h1><p>انتخاب مسیر درست، آغاز موفقیت در آینده</p></div><div aria-hidden="true" class="exam-art">📚💻🎓</div></section>
+<section class="exam-panel">
+<h2 class="exam-panel-title">سازگاری مسیرهای تحصیلی</h2>
+<div class="consult-select-grid">
+<div class="setup-field"><label for="fieldChoice">رشته تحصیلی</label><select id="fieldChoice"><option>ریاضی و فیزیک</option><option>علوم تجربی</option><option>علوم انسانی</option><option>فنی و حرفه‌ای</option><option>هنر</option></select></div>
+<div class="setup-field"><label for="levelChoice">مقطع تحصیلی</label><select id="levelChoice"><option>متوسطه اول</option><option>متوسطه دوم</option></select></div>
+<div class="setup-field"><label for="interestChoice">علاقه‌مندی‌ها</label><select id="interestChoice"><option>علوم و فناوری</option><option>ریاضی و حل مسئله</option><option>طراحی و هنر</option><option>علوم انسانی و جامعه</option><option>طبیعت و زیست‌شناسی</option></select></div>
+<div class="setup-field"><label for="skillChoice">توانمندی‌ها</label><select id="skillChoice"><option>تحلیل و حل مسئله</option><option>خلاقیت و نوآوری</option><option>ارتباط مؤثر</option><option>یادگیری سریع</option></select></div>
+<div class="setup-field"><label for="goalChoice">اهداف شغلی</label><select id="goalChoice"><option>مهندسی و فناوری</option><option>پزشکی و سلامت</option><option>پژوهش و آموزش</option><option>کسب‌وکار و مدیریت</option><option>هنر و طراحی</option></select></div>
+</div>
+</section>
+<section class="consult-two-col">
+<article class="consult-feature skill-chart-card"><h2>نمودار مهارت‌های شما</h2><p class="muted">نمایی نمونه از مهارت‌های ثبت‌شده</p>
+<svg aria-label="نمودار مهارت‌ها" class="radar-chart" role="img" viewbox="0 0 420 300">
+<g class="radar-grid"><polygon points="210,35 350,135 297,270 123,270 70,135"></polygon><polygon points="210,75 310,147 272,245 148,245 110,147"></polygon><polygon points="210,115 270,159 247,220 173,220 150,159"></polygon><path d="M210 35V270M70 135L350 135M123 270L297 0M297 270L123 0"></path></g>
+<polygon class="radar-area" points="210,65 315,140 265,235 150,240 105,140"></polygon>
+<g class="radar-points"><circle cx="210" cy="65" r="6"></circle><circle cx="315" cy="140" r="6"></circle><circle cx="265" cy="235" r="6"></circle><circle cx="150" cy="240" r="6"></circle><circle cx="105" cy="140" r="6"></circle></g>
+<g class="radar-labels"><text x="210" y="20">تحلیل و حل مسئله</text><text x="390" y="137">خلاقیت و نوآوری</text><text x="315" y="290">ارتباط مؤثر</text><text x="105" y="290">مدیریت زمان</text><text x="28" y="137">یادگیری سریع</text></g>
+</svg>
+</article>
+<article class="consult-feature smart-suggestion-card"><div class="robot-illustration">🤖💡</div><div><h2>پیشنهاد هوشمند</h2><p>با توجه به مهارت‌ها و علایق شما، پیشنهاد می‌کنیم مسیر <strong id="academicRecommendation">مهندسی و فناوری</strong> را در اولویت انتخاب خود قرار دهید.</p><small>این پیشنهاد راهنمای اولیه است و جایگزین گفت‌وگو با مشاور تحصیلی نیست.</small></div></article>
+</section>
+<section class="consult-report">
+<div class="report-info"><div><span>نام دانش‌آموز</span><strong>آرین محمدی</strong></div><div><span>مقطع تحصیلی</span><strong id="reportLevel">متوسطه اول</strong></div><div><span>تاریخ مشاوره</span><strong>۱۴۰۵/۱۰/۰۵</strong></div></div>
+<button class="start-exam report-button" id="printAcademic">▣ دانلود گزارش مشاوره تحصیلی PDF</button>
+</section>
+</section><section class="spa-page" data-page-id="smart-consultation.html" hidden="True"><header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile"><div class="avatar">👦🏻</div><span class="profile-name">دانش‌آموز | آرین محمدی</span></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton">🔔</button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد دانش‌آموز</a><b>›</b><strong>مشاوره هوشمند</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="exam-banner"><div><h1>مشاوره هوشمند تحلیلی</h1><p>تحلیل هوشمند آزمون‌ها و شناسایی نقاط ضعف</p></div><div aria-hidden="true" class="exam-art">📚💻🎓</div></section>
+<section class="smart-score-grid">
+<article class="smart-score score-red"><span>ریاضی - اتحادها</span><strong>۴۲٪</strong><i>▦</i></article>
+<article class="smart-score score-yellow"><span>علوم - پیوندهای شیمیایی</span><strong>۵۵٪</strong><i>⚗</i></article>
+<article class="smart-score score-green"><span>مثلثات</span><strong>۹۲٪</strong><i>△</i></article>
+</section>
+<section class="consult-two-col smart-analysis">
+<article class="consult-feature chart-card"><h2>نمودار تسلط بر فصل‌ها <span>▥</span></h2>
+<div class="bar-chart">
+<div class="y-labels"><span>۱۰۰٪</span><span>۷۵٪</span><span>۵۰٪</span><span>۲۵٪</span><span>۰٪</span></div>
+<div class="bar-column"><strong>۹۲٪</strong><i style="--bar:92%;--bar-color:#56c98d"></i><b>مثلثات</b></div>
+<div class="bar-column"><strong>۵۵٪</strong><i style="--bar:55%;--bar-color:#ffbd25"></i><b>علوم</b></div>
+<div class="bar-column"><strong>۴۲٪</strong><i style="--bar:42%;--bar-color:#f47779"></i><b>ریاضی</b></div>
+</div>
+</article>
+<article class="consult-feature smart-suggestion-card"><div class="robot-illustration">🤖💡</div><div><h2>پیشنهاد هوشمند</h2><p>در مبحث اتحادها نیاز به تمرین بیشتری دارید. پیشنهاد می‌کنیم حداقل <strong>۱۰ تست</strong> از این مبحث در برنامه تمرینی خود قرار دهید.</p><small id="smartTip">تمرین کوتاه و پیوسته به تثبیت یادگیری کمک می‌کند.</small></div></article>
+</section>
+<section class="exam-panel study-route">
+<h2 class="exam-panel-title">مسیر مطالعاتی پیشنهادی بر اساس اولویت 🎯</h2>
+<div class="route-steps">
+<article class="route-step"><span class="step-number">۱</span><div><h3>اتحادها</h3><p>تمرکز بر یادگیری کامل و حل تست‌های متنوع</p></div><button class="study-button red" data-study="اتحادها">▶ شروع مطالعه</button></article>
+<span class="route-arrow">←</span>
+<article class="route-step"><span class="step-number">۲</span><div><h3>پیوندهای شیمیایی</h3><p>مرور نکات کلیدی و تمرین بیشتر</p></div><button class="study-button yellow" data-study="پیوندهای شیمیایی">▶ شروع مطالعه</button></article>
+<span class="route-arrow">←</span>
+<article class="route-step"><span class="step-number">۳</span><div><h3>مرور مثلثات</h3><p>جمع‌بندی و آزمون شبیه‌سازی‌شده</p></div><button class="study-button green" data-study="مثلثات">▶ شروع مطالعه</button></article>
+</div>
+</section>
+<section class="consult-report smart-report"><div><span>گزارش تحلیل</span><strong>آخرین به‌روزرسانی: ۱۴۰۵/۱۰/۰۵</strong></div><button class="start-exam report-button" id="printSmart">▣ دانلود برنامه تمرینی و جبرانی PDF</button></section>
+</section><section class="spa-page" data-page-id="wallet.html" hidden="True">
+<header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile" id="profileToggle"><div class="avatar">👦🏻</div><button aria-expanded="false" class="profile-name">دانش‌آموز | آرین محمدی <span class="chevron">⌄</span></button><div class="profile-menu" id="profileMenu"><a data-route="index.html" href="#">داشبورد</a><a href="#help">راهنما</a></div></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton"><svg viewbox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><i></i></button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد</a><b>›</b><strong>افزایش اعتبار و شارژ کیف پول</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="wallet-hero">
+<div aria-hidden="true" class="wallet-hero-art">👛🪙</div>
+<div class="wallet-hero-copy">
+<h1>موجودی فعلی کیف پول</h1>
+<div class="wallet-total"><span class="wallet-total-icon">▣</span><span data-balance="50000" id="walletBalance">۵۰,۰۰۰ تومان</span></div>
+</div>
+</section>
+<section class="wallet-section panel">
+<div class="wallet-section-head"><h2>افزایش موجودی</h2><span>▥</span></div>
+<div class="amount-entry-row">
+<label class="custom-amount"><input aria-label="مبلغ دلخواه" id="customAmount" inputmode="numeric" placeholder="مبلغ مورد نظر را وارد کنید..." type="text"/><b>تومان</b></label>
+<button class="amount-choice" data-amount="50000" type="button">۵۰,۰۰۰</button>
+<button class="amount-choice" data-amount="100000" type="button">۱۰۰,۰۰۰</button>
+<button class="amount-choice" data-amount="200000" type="button">۲۰۰,۰۰۰</button>
+<button class="amount-choice" data-amount="500000" type="button">۵۰۰,۰۰۰</button>
+</div>
+</section>
+<section class="wallet-section panel">
+<div class="wallet-section-head"><h2>انتخاب درگاه پرداخت</h2><span>▣</span></div>
+<div class="gateway-grid">
+<label class="gateway-card selected"><input checked="" name="gateway" type="radio" value="زرین‌پال"/><span class="gateway-logo zarin">Z</span><span>پرداخت امن زرین‌پال</span></label>
+<label class="gateway-card"><input name="gateway" type="radio" value="نکست‌پی"/><span class="gateway-logo next">✿</span><span>پرداخت امن نکست‌پی</span></label>
+<label class="gateway-card"><input name="gateway" type="radio" value="شاپرک"/><span class="gateway-logo shaparak">≋</span><span>پرداخت امن شاپرک</span></label>
+<label class="gateway-card"><input name="gateway" type="radio" value="سامان"/><span class="gateway-logo saman">e</span><span>پرداخت امن سامان</span></label>
+<button class="wallet-pay-button" id="walletPayButton" type="button">▣ پرداخت و افزایش اعتبار</button>
+</div>
+<p class="wallet-note">این نسخه نمایشی است؛ برای پرداخت واقعی باید درگاه پرداخت و سرویس سمت سرور به پروژه متصل شود.</p>
+</section>
+<section class="wallet-section panel">
+<div class="wallet-section-head"><h2>تاریخچه تراکنش‌های اخیر</h2><span>◷</span></div>
+<div class="wallet-table-wrap">
+<table class="wallet-table">
+<thead><tr><th>ردیف</th><th>تاریخ و زمان</th><th>مبلغ (تومان)</th><th>نوع تراکنش</th><th>وضعیت</th></tr></thead>
+<tbody id="walletTransactions">
+<tr><td>۱</td><td>۱۴۰۴/۰۳/۲۷ - ۱۵:۳۰</td><td class="positive">+۱۰۰,۰۰۰</td><td>افزایش اعتبار از زرین‌پال</td><td><span class="status">● موفق</span></td></tr>
+<tr><td>۲</td><td>۱۴۰۴/۰۳/۲۵ - ۱۱:۲۰</td><td class="positive">+۵۰,۰۰۰</td><td>افزایش اعتبار از نکست‌پی</td><td><span class="status">● موفق</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<footer id="help"><a class="wallet-back" data-route="index.html" href="#">→ بازگشت به داشبورد</a><p>آزمون‌ساز آنلاین <span>•</span> مسیر یادگیری هوشمند</p></footer>
+</section><section class="spa-page" data-page-id="automatic-exam.html" hidden="True"><header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile"><div class="avatar">👦🏻</div><span class="profile-name">دانش‌آموز | آرین محمدی</span></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton">🔔</button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد دانش‌آموز</a><b>›</b><strong>آزمون اتومات سایت</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="exam-banner"><div><h1>آزمون اتومات سایت</h1><p>آزمون‌های هوشمند و شخصی‌سازی شده در چند ثانیه!</p></div><div class="exam-art">📚💻🎓</div></section>
+<section class="exam-panel"><h2 class="exam-panel-title">تنظیمات آزمون</h2><div class="setup-grid">
+<div class="setup-field"><label>پایه تحصیلی</label><select id="grade"><option>دوم دبیرستان</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
+<div class="setup-field"><label>درس</label><select id="subject"><option>ریاضی</option><option>علوم</option><option>فارسی</option><option>عربی</option><option>زبان انگلیسی</option></select></div>
+<div class="setup-field"><label>موضوع</label><select id="topic"><option>معادلات درجه دوم</option><option>عبارت‌های جبری</option><option>توان و ریشه</option><option>هندسه</option><option>آمار و احتمال</option></select></div>
+<div class="setup-field"><label>سطح دشواری</label><select id="difficulty"><option>متوسط</option><option>آسان</option><option>سخت</option><option>المپیادی</option></select></div>
+<div class="setup-field"><label>مدت زمان</label><select id="duration"><option value="20">۲۰ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="60">۶۰ دقیقه</option></select></div></div></section>
+<section class="exam-panel suggestion-row"><div class="ai-suggestion"><div class="ai-robot">🤖💡</div><div><h3>پیشنهاد هوشمند</h3><p>با توجه به عملکرد شما، پیشنهاد می‌کنیم آزمون را با سطح دشواری متوسط و مدت زمان ۲۰ دقیقه تنظیم کنید.</p></div></div><div class="start-card"><button class="start-exam" id="createExam">▶ ساخت آزمون و شروع</button></div></section>
+<section class="exam-panel"><h2 class="exam-panel-title">آزمون‌های اخیر شما</h2><div class="table-scroll"><table class="exam-table"><thead><tr><th>نام آزمون</th><th>درس</th><th>تاریخ برگزاری</th><th>مدت زمان</th><th>عملیات</th></tr></thead><tbody><tr><td>آزمون فصل ۲ ریاضی</td><td>ریاضی</td><td>۱۴۰۴/۰۲/۲۷ - ۱۵:۰۰</td><td>۲۰ دقیقه</td><td><a class="detail-link" data-route="exam-result.html" href="#">◉ مشاهده جزئیات</a></td></tr></tbody></table></div></section>
+</section><section class="spa-page" data-page-id="take-exam.html" hidden="True"><header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile"><div class="avatar">👦🏻</div><span class="profile-name">دانش‌آموز | آرین محمدی</span></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton">🔔</button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد دانش‌آموز</a><b>›</b><strong>آزمون اتومات سایت</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="exam-banner"><div><h1>آزمون اتومات سایت</h1><p>آزمون هوشمند و شخصی‌سازی‌شده</p></div><div class="exam-art">📚💻🎓</div></section>
+<div class="exam-workspace"><section class="exam-main-card"><div class="exam-progress"><div class="timer-chip">◷ <span id="timer">۲۰:۰۰</span></div><div class="question-count" id="questionCount">سؤال ۱ از ۲۰</div><div class="progress-track"><span id="progressFill"></span></div></div><div class="question-prompt" id="questionPrompt">کدام گزینه به معنی «دانش» است؟</div><div class="exam-options" id="examOptions"></div></section>
+<aside class="question-sidebar"><h3>وضعیت آزمون</h3><div class="question-numbers" id="questionNumbers"></div></aside></div>
+<div class="exam-actions"><button class="previous-btn" id="previousQuestion">‹ سؤال قبلی</button><button class="bookmark-btn" id="bookmarkQuestion">♧ علامت‌گذاری</button><button class="next-btn" id="nextQuestion">سؤال بعدی ›</button></div>
+</section><section class="spa-page" data-page-id="exam-result.html" hidden="True"><header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile"><div class="avatar">👦🏻</div><span class="profile-name">دانش‌آموز | آرین محمدی</span></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton">🔔</button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد دانش‌آموز</a><b>›</b><strong>آزمون اتومات سایت</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="exam-banner"><div><h1>جزئیات آزمون ریاضی</h1><p>آزمون فصل ۳ ریاضی | برگزارشده در ۱۴۰۴/۰۲/۲۷</p></div><div class="exam-art">📚💻🎓</div></section>
+<section class="score-summary"><div class="score-stat"><span>◷ مدت زمان</span><strong id="resultDuration">۲۰ دقیقه</strong></div><div class="score-stat"><span class="success">✓ تعداد پاسخ‌های صحیح</span><strong id="resultCorrect">۱۲ از ۲۰</strong></div><div class="score-stat"><span class="danger">✕ تعداد پاسخ‌های غلط</span><strong id="resultWrong">۸ از ۲۰</strong></div><div class="score-stat"><span class="gold">🏆 نمره نهایی</span><strong id="resultScore">۱۶ از ۲۰</strong></div><div class="score-circle-wrap"><div class="score-circle" id="resultPercent">۸۰٪</div><div class="score-caption">درصد موفقیت</div></div></section>
+<section class="exam-panel answers-panel"><h2 class="exam-panel-title">مرور پاسخ‌ها</h2><p><a class="detail-link" data-route="automatic-exam.html" href="#">بازگشت به تنظیم آزمون</a></p><div class="filter-tabs"><button class="active" data-filter="all">همه سؤال‌ها</button><button data-filter="correct">پاسخ صحیح</button><button data-filter="wrong">پاسخ نادرست</button><button data-filter="marked">علامت‌دار</button></div><div id="reviewList"></div></section>
+</section><section class="spa-page" data-page-id="simulated-exams.html" hidden="True">
+<header class="topbar">
+<button aria-label="باز کردن منو" class="icon-button hamburger" id="openMenu"><span></span><span></span><span></span></button>
+<div class="student-profile" id="profileToggle"><div class="avatar">👦🏻</div><button aria-expanded="false" class="profile-name">دانش‌آموز | آرین محمدی <span class="chevron">⌄</span></button><div class="profile-menu" id="profileMenu"><a data-route="index.html" href="#">داشبورد</a><a href="#help">راهنما</a></div></div>
+<button aria-label="اعلان‌ها" class="icon-button notification-button" id="notificationButton"><svg viewbox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><i></i></button>
+<div class="breadcrumbs"><a data-route="index.html" href="#">داشبورد</a><b>›</b><strong>آزمون‌های شبیه‌سازی‌شده (شبه‌نهایی)</strong></div>
+<a class="brand" data-route="index.html" href="#"><span>آزمون‌ساز آنلاین</span><span class="brand-cap">🎓</span></a>
+</header>
+<section class="sim-hero">
+<div aria-hidden="true" class="sim-hero-art"><div class="sim-books"><i></i><i></i><i></i></div><div class="sim-paper"><b>✓</b><b>✓</b><b>✓</b></div><div class="sim-cap">🎓</div><span class="sim-diploma">▰</span></div>
+<div class="sim-hero-copy"><h1>آزمون‌های شبیه‌سازی‌شده (شبه‌نهایی)</h1><p>آزمون‌های جامع و شبیه‌سازی‌شده برای آمادگی بهتر در امتحانات نهایی</p></div>
+<span class="sim-spark spark-a">‹</span><span class="sim-spark spark-b">〰</span>
+</section>
+<section aria-label="فیلتر آزمون‌ها" class="sim-filter-panel panel">
+<div class="sim-filter-field"><label for="simGrade">پایه تحصیلی</label><div class="sim-select-wrap"><select id="simGrade"><option value="all">نهم دوره متوسطه</option><option>هفتم</option><option>هشتم</option><option selected="">نهم</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select><span>⌄</span><b class="sim-field-icon">♧</b></div></div>
+<div class="sim-filter-field"><label for="simTrack">رشته</label><div class="sim-select-wrap"><select id="simTrack"><option value="all">همه رشته‌ها</option><option selected="">ریاضی</option><option>تجربی</option><option>انسانی</option></select><span>⌄</span><b class="sim-field-icon">▦</b></div></div>
+<div class="sim-filter-field"><label for="simSubject">درس</label><div class="sim-select-wrap"><select id="simSubject"><option value="all">همه درس‌ها</option><option selected="">ریاضی</option><option>علوم</option><option>فارسی</option><option>عربی</option></select><span>⌄</span><b class="sim-field-icon">▣</b></div></div>
+<div class="sim-filter-field"><label for="simTerm">نوبت</label><div class="sim-select-wrap"><select id="simTerm"><option value="all">همه نوبت‌ها</option><option selected="">خرداد</option><option>دی</option><option>شهریور</option></select><span>⌄</span><b class="sim-field-icon">▦</b></div></div>
+</section>
+<section class="sim-feature panel">
+<div aria-hidden="true" class="sim-feature-art"><div class="sim-checklist"><span>✓</span><span>✓</span><span>✓</span></div><div class="sim-stopwatch"><i></i></div></div>
+<div class="sim-feature-copy"><h2>آزمون شبه‌نهایی جامع ریاضی نهم</h2><p>شبیه‌سازی کامل آزمون نهایی<br/>همراه با پاسخ‌نامه تشریحی</p></div>
+</section>
+<section class="sim-table-panel panel">
+<div class="sim-table-scroll">
+<table class="sim-table">
+<thead><tr><th>نام آزمون</th><th>درس</th><th>تاریخ برگزاری</th><th>نوبت</th><th>وضعیت</th></tr></thead>
+<tbody id="simExamRows">
+<tr data-grade="نهم" data-subject="ریاضی" data-term="خرداد" data-track="ریاضی"><td class="sim-exam-name">آزمون شبه‌نهایی جامع ریاضی نهم</td><td>ریاضی</td><td>۱۴۰۴/۰۳/۲۷ - ۱۵:۰۰</td><td>خرداد</td><td><div class="sim-downloads"><button class="sim-download-btn" data-print="questions" type="button"><span class="pdf-icon">PDF</span> دانلود سؤالات</button><button class="sim-download-btn" data-print="answers" type="button"><span class="pdf-icon">PDF</span> دانلود پاسخ‌نامه تشریحی</button></div></td></tr>
+</tbody>
+</table>
+<div class="sim-empty" hidden="" id="simEmpty">برای فیلترهای انتخاب‌شده آزمونی پیدا نشد.</div>
+</div>
+</section>
+<footer id="help"><a class="wallet-back" data-route="index.html" href="#">→ بازگشت به داشبورد</a><p>آزمون‌ساز آنلاین <span>•</span> مسیر یادگیری هوشمند</p></footer>
+</section></main>
+</div>
+<button aria-label="گفت‌وگو با پشتیبانی" class="chat-fab" id="chatButton"><span>•••</span></button>
+<div class="chat-panel" id="chatPanel"><div class="chat-head">پشتیبانی آنلاین <button id="closeChat">×</button></div><p>سلام! چطور می‌تونیم کمکت کنیم؟</p><div class="chat-input"><input id="chatMessage" placeholder="پیامت را بنویس..."/><button id="sendChat">ارسال</button></div><div class="chat-reply" id="chatReply"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<section aria-labelledby="helpTitle" aria-modal="true" class="help-dialog" hidden="" id="helpDialog" role="dialog"><div class="help-dialog-card"><button aria-label="بستن" class="help-close" data-close-help="" type="button">×</button><h2 id="helpTitle">راهنمای استفاده از آزمون‌ساز آنلاین</h2><p>از منوی کناری برای رفتن به بخش‌های مختلف استفاده کن:</p><ul><li><strong>خانه:</strong> مشاهده داشبورد و دسترسی سریع.</li><li><strong>آزمون‌ها:</strong> ساخت آزمون اتومات و مشاهده آزمون‌های شبیه‌سازی‌شده.</li><li><strong>گزارش عملکرد:</strong> مشاهده تحلیل و پیشنهادهای هوشمند.</li><li><strong>مشاوره:</strong> تنظیم مسیر تحصیلی و دیدن پیشنهادهای تحصیلی.</li><li><strong>کیف پول:</strong> مشاهده موجودی و درخواست افزایش اعتبار.</li></ul><p class="help-note">در نسخه نمایشی، پرداخت واقعی و پاسخ‌گویی آنلاین هنوز به سرویس‌های بیرونی متصل نیستند.</p></div></section>
+
+
+  <script src="StudentPanel.js"></script>
+</body>
+</html>
