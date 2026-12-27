@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf6ff">
+  <title>آزمون‌ساز آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+  <div class="page-bg">
+    <div class="soft-blob blob-one"></div>
+    <div class="soft-blob blob-two"></div>
+    <div class="soft-blob blob-three"></div>
+    <div class="brand"><span>آزمون‌ساز آنلاین</span><span class="brand-cap"><i
+          class="bi bi-mortarboard-fill"></i></span></div>
+
+    <!-- Login stage -->
+    <main id="login-stage" class="login-wrap">
+      <section class="login-card">
+        <div class="top-icon"><i class="bi bi-clipboard2-check"></i><span class="mini-cap"><i
+              class="bi bi-mortarboard-fill"></i></span></div>
+        <div class="heading-line"><span></span>
+          <h1>ورود دانش‌آموز به آزمون</h1><span></span>
+        </div>
+        <div class="exam-pill"><i class="bi bi-file-earmark-text-fill"></i><strong>آزمون ریاضی پایه دهم - استاد علی
+            احمدی</strong></div>
+        <div class="login-tabs nav nav-pills" role="tablist" aria-label="نوع ورود">
+          <button class="nav-link" id="guest-tab" type="button" role="tab" aria-selected="false"><i
+              class="bi bi-people-fill"></i><span>ورود مهمان</span></button>
+          <button class="nav-link active" id="student-tab" type="button" role="tab" aria-selected="true"><i
+              class="bi bi-person"></i><span>ورود دانش‌آموز (کد ملی و شماره موبایل)</span></button>
+        </div>
+        <form id="student-form" class="login-form" novalidate>
+          <label class="field"><i class="bi bi-person"></i><input id="student-name" type="text"
+              placeholder="نام و نام خانوادگی" autocomplete="name" required></label>
+          <label class="field"><i class="bi bi-person-vcard"></i><input id="national-code" type="text"
+              inputmode="numeric" maxlength="10" placeholder="کد ملی" required></label>
+          <label class="field"><i class="bi bi-telephone"></i><input id="student-mobile" type="tel" inputmode="numeric"
+              maxlength="11" placeholder="شماره موبایل" required></label>
+          <p class="form-error" id="student-error" aria-live="polite"></p>
+          <button class="submit-btn" type="submit">تأیید و ورود به جلسه آزمون <i
+              class="bi bi-box-arrow-in-left"></i></button>
+        </form>
+        <form id="guest-form" class="login-form guest-form d-none" novalidate>
+          <label class="field"><i class="bi bi-person"></i><input id="guest-name" type="text"
+              placeholder="نام و نام خانوادگی" autocomplete="name" required></label>
+          <label class="field"><i class="bi bi-person-vcard"></i><input id="guest-mobile" type="tel" inputmode="numeric"
+              maxlength="11" placeholder="شماره موبایل (اختیاری جهت دریافت کارنامه)"></label>
+          <div class="guest-banner"><i class="bi bi-people-fill"></i><strong>ورود به عنوان کاربر مهمان (بدون نیاز به
+              ثبت‌نام قبلی)</strong></div>
+          <p class="form-error" id="guest-error" aria-live="polite"></p>
+          <button class="submit-btn" type="submit">ورود مستقیم به آزمون <i class="bi bi-box-arrow-in-left"></i></button>
+        </form>
+        <div class="security-note"><i class="bi bi-shield-fill-check"></i><span>ورود به منزله ثبت زمان شروع آزمون شما
+            است</span></div>
+      </section>
+      <footer>آزمون‌ساز آنلاین <span>•</span> سامانه برگزاری آزمون</footer>
+    </main>
+
+    <!-- Exam stage -->
+    <main id="exam-stage" class="exam-shell d-none">
+      <header class="exam-header">
+        <div class="header-brand"><span>آزمون‌ساز آنلاین</span><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="exam-title">آزمون ریاضی پایه دهم - استاد علی احمدی</div>
+        <div class="header-left">
+          <div class="timer-pill" id="timer-pill"><i class="bi bi-clock"></i><span id="timer">۴۵:۰۰</span></div>
+          <div class="user-pill"><i class="bi bi-person"></i><span id="user-type">کاربر مهمان</span></div>
+        </div>
+      </header>
+      <div class="exam-layout">
+        <aside class="question-sidebar">
+          <div class="sidebar-title"><span>فهرست سؤالات</span><i class="bi bi-grid"></i></div>
+          <div class="question-grid" id="question-grid" aria-label="فهرست شماره سؤالات"></div>
+          <div class="sidebar-legend"><span><i class="legend-dot answered"></i> پاسخ داده‌شده</span><span><i
+                class="legend-dot current"></i> سؤال فعلی</span><span><i class="legend-dot marked"></i>
+              علامت‌گذاری</span></div>
+          <div class="progress-card">
+            <div class="progress-caption"><span>پیشرفت آزمون</span><strong id="progress-count">۰ از ۲۰</strong></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="stats-row"><span>پاسخ‌داده‌شده <b id="answered-count">۰</b></span><span>بی‌پاسخ <b
+                  id="unanswered-count">۲۰</b></span></div>
+          </div>
+          <button class="finish-btn" id="finish-open"><i class="bi bi-flag"></i> پایان و ثبت نهایی آزمون</button>
+        </aside>
+
+        <section class="question-panel">
+          <div class="question-meta"><span id="question-number">سؤال ۱ از ۲۰</span><span
+              id="question-type">چهارگزینه‌ای</span></div>
+          <div class="question-content" id="question-content"></div>
+          <div class="upload-area" id="upload-area">
+            <input id="answer-file" type="file" accept="image/png,image/jpeg,application/pdf" hidden>
+            <button type="button" class="upload-trigger" id="upload-trigger"><i
+                class="bi bi-cloud-arrow-up"></i><span>با تصویر دست‌نویس پاسخ خود را بارگذاری کنید <small>(PNG, JPG,
+                  PDF)</small></span></button>
+            <div class="file-info d-none" id="file-info"><i class="bi bi-paperclip"></i><span
+                id="file-name"></span><button type="button" id="remove-file" aria-label="حذف فایل"><i
+                  class="bi bi-x-circle"></i></button></div>
+          </div>
+          <div class="question-actions">
+            <button class="bookmark-btn" id="bookmark-btn"><i class="bi bi-bookmark"></i><span>علامت‌گذاری برای
+                بازبینی</span></button>
+            <div class="nav-actions"><button class="nav-btn secondary" id="prev-btn"><i class="bi bi-arrow-right"></i>
+                سؤال قبلی</button><button class="nav-btn" id="next-btn">سؤال بعدی <i
+                  class="bi bi-arrow-left"></i></button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Finish confirmation -->
+    <div class="modal-layer d-none" id="finish-modal" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+      <div class="modal-backdrop-custom"></div>
+      <section class="finish-modal-card">
+        <div class="warning-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <h2 id="finish-title">پایان و ثبت نهایی آزمون؟</h2>
+        <p class="finish-description">پس از ثبت نهایی، امکان ویرایش پاسخ‌ها وجود ندارد.<br>آیا از تحویل آزمون اطمینان
+          دارید؟</p>
+        <div class="finish-stats">
+          <div><strong id="modal-unanswered">۱۷</strong><span>سؤال بی‌پاسخ</span></div>
+          <div><strong id="modal-answered">۳</strong><span>پاسخ داده‌شده</span></div>
+          <div><strong>۲۰</strong><span>سؤال</span></div>
+        </div>
+        <div class="modal-time"><i class="bi bi-clock-history"></i> زمان باقی‌مانده: <b id="modal-time">۴۴ دقیقه و ۳۵
+            ثانیه</b></div>
+        <div class="modal-buttons"><button id="cancel-finish" class="cancel-btn">بازگشت به آزمون</button><button
+            id="confirm-finish" class="confirm-btn">بله، آزمون را ثبت نهایی کن</button></div>
+      </section>
+    </div>
+
+    <!-- Result stage -->
+    <main id="result-stage" class="result-shell d-none">
+      <section class="result-card">
+        <div class="result-icon"><i class="bi bi-check2-circle"></i></div>
+        <h1>آزمون با موفقیت ثبت شد</h1>
+        <p class="result-subtitle" id="result-name">پاسخ‌های شما ثبت شدند.</p>
+        <div class="result-summary">
+          <div><strong id="result-answered">۰</strong><span>پاسخ داده‌شده</span></div>
+          <div><strong id="result-unanswered">۲۰</strong><span>بی‌پاسخ</span></div>
+          <div><strong id="result-marked">۰</strong><span>علامت‌گذاری‌شده</span></div>
+        </div>
+        <div class="result-message"><i class="bi bi-shield-check"></i><span>پاسخ‌های ثبت‌شده در این نسخه نمایشی در همین
+            صفحه نگهداری می‌شوند.</span></div>
+      </section>
+    </main>
+  </div>
+  <script src="login.js"></script>
+</body>
+
+</html>
